@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -9,20 +8,6 @@
 
   <link rel="icon" type="image/png" href="ietis.png">
 <style>
-  /* Itago ang Available Tools sa login screen */
-#authLayout .tools-grid,
-#authLayout #tools,
-#loginPage .tools-grid,
-#loginPage #tools {
-  display: none !important;
-}
-  /* Itago ang Available Tools section */
-.available-tools, 
-div:has(.available-tools),
-[class*="Available Tools"] {
-    display: none !important;
-}
-
 * {
   box-sizing: border-box;
 }
@@ -38,13 +23,14 @@ body {
   color: #263238;
 }
 
-/* HIDE BACKGROUND IMAGE INSIDE DASHBOARD */
+/* KEEP LOGIN BACKGROUND OUT OF THE MAIN DASHBOARD */
 #dashboard {
-  min-height: auto;
-  height: auto;
-  background: #f4f7f4;
+  min-height: 100vh;
+  background-color: #f4f7f4 !important;
+  background-image: none !important;
+  position: relative;
+  z-index: 1;
 }
-
   
 /* HEADER */
 header {
@@ -194,13 +180,12 @@ button:hover {
 /* SECTIONS */
 .section {
   background: rgba(255,255,255,0.96);
-  margin-top: 8px;  /* ← pinaliit ko */
-  padding: 15px;    /* ← pinaliit din */
+  margin-top: 22px;
+  padding: 23px;
   border-radius: 15px;
   border: 1px solid #e0eee0;
   box-shadow: 0 5px 18px rgba(0,0,0,0.06);
 }
-
 
 .section h2 {
   color: #2e7d32;
@@ -279,14 +264,11 @@ tr:hover {
 }
 
 #notification {
-  background: #edf8f2;
-  border-left: 4px solid #20a36e;
-  color: #245440;
-  border-radius: 9px;
-  padding: 8px 12px; /* ← mas maliit na taas */
-  margin: 5px 0 15px; /* ← mas dikit sa taas at baba */
+  background: #f1f8e9;
+  padding: 15px;
+  border-left: 4px solid #43a047;
+  border-radius: 8px;
 }
-
 
 /* SMALL TEXT */
 .small {
@@ -527,24 +509,21 @@ tr:hover {
 }
 /* IETI GREEN AND CREAM BACKGROUND */
 #dashboard {
-  min-height: auto;
-  height: auto;
-  background:
-    repeating-linear-gradient(
-      135deg,
-      rgba(255, 255, 255, 0.18) 0px,
-      rgba(255, 255, 255, 0.18) 35px,
-      transparent 35px,
-      transparent 90px
-    ),
-    linear-gradient(
-      135deg,
-      #f8f5dc,
-      #e4f1c5,
-      #d1e8a8
-    );
+    background:
+        repeating-linear-gradient(
+            135deg,
+            rgba(255, 255, 255, 0.18) 0px,
+            rgba(255, 255, 255, 0.18) 35px,
+            transparent 35px,
+            transparent 90px
+        ),
+        linear-gradient(
+            135deg,
+            #f8f5dc,
+            #e4f1c5,
+            #d1e8a8
+        );
 }
-
   /* IETI MODERN GREEN THEME */
 
 #dashboard {
@@ -784,11 +763,9 @@ button:hover {
 /* DASHBOARD BACKGROUND */
 #dashboard {
   background: #f3f6f5 !important;
-  min-height: auto;
-  height: auto;
+  min-height: 100vh;
   color: #26332f;
 }
-
 
 /* MAIN HEADER */
 body > header {
@@ -850,16 +827,15 @@ body > header {
 #dashboard .container {
   max-width: 1450px;
   margin: auto;
-  padding: 15px 20px;
+  padding: 30px;
 }
 
 #welcome {
-  font-size: 22px;
+  font-size: 27px;
   font-weight: 750;
   color: #163f32;
-  margin: 0 0 2px; /* ← mas maliit na espasyo sa baba */
+  margin-bottom: 25px;
 }
-
 
 /* CONTENT SECTIONS */
 #dashboard .section {
@@ -1251,317 +1227,7 @@ body > header {
   }
 }
 
-/* FIX: REMOVE EXCESSIVE DASHBOARD SPACE */
-#dashboard {
-  min-height: auto;
-  height: auto;
-}
 
-
-#dashboard .container {
-  height: auto !important;
-  min-height: 0 !important;
-  padding-top: 15px !important;
-  padding-bottom: 5px !important;
-  margin-bottom: 0 !important;
-}
-
-#dashboard #notification {
-  margin-bottom: 0 !important;
-}
-
-#dashboard #adminPanel {
-  height: auto !important;
-  min-height: 0 !important;
-  margin: 0 !important;
-  padding: 0 !important;
-}
-
-#dashboard > .section {
-  margin-top: 12px !important;
-}
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
-}
-
-html,
-body {
-  height: 100%;
-  width: 100%;
-}
-
-.page-wrapper {
-  min-height: 100vh;
-  width: 100%;
-  background: url("building-bg.jpg") center / cover no-repeat;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 32px;
-}
-
-.overlay-container {
-  width: 100%;
-  max-width: 1120px;
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 32px;
-  align-items: center;
-}
-
-/* Left Green Overlay Panel */
-.left-panel {
-  background: rgba(25, 118, 52, 0.84);
-  backdrop-filter: blur(2px);
-  color: #ffffff;
-  border-radius: 18px;
-  padding: 36px 40px 24px;
-  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
-}
-
-.brand-title {
-  font-size: 2.35rem;
-  font-weight: 800;
-  letter-spacing: 1px;
-  line-height: 1.1;
-}
-
-.brand-row {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 4px 0;
-}
-
-.icon-tools {
-  font-size: 1.75rem;
-}
-
-.brand-accent {
-  color: #f6d55c;
-}
-
-.welcome-block {
-  margin-top: 26px;
-}
-
-.welcome-block h2 {
-  font-size: 1.35rem;
-  font-weight: 700;
-  margin-bottom: 4px;
-}
-
-.welcome-block h3 {
-  font-size: 1.5rem;
-  font-weight: 800;
-  color: #f6d55c;
-  margin-bottom: 10px;
-}
-
-.welcome-block p {
-  font-size: 0.98rem;
-  line-height: 1.5;
-  color: rgba(255, 255, 255, 0.92);
-}
-
-.features-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 24px;
-  margin-top: 24px;
-}
-
-.feature-item {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.85rem;
-  font-weight: 600;
-  line-height: 1.25;
-}
-
-.feature-icon {
-  font-size: 1.25rem;
-}
-
-.panel-footer {
-  margin-top: 28px;
-  padding-top: 12px;
-  border-top: 1px solid rgba(255, 255, 255, 0.2);
-  font-size: 0.78rem;
-  color: rgba(255, 255, 255, 0.85);
-}
-
-/* Right Login Card */
-.right-panel {
-  display: flex;
-  justify-content: center;
-}
-
-.login-card {
-  width: 100%;
-  max-width: 390px;
-  background: #ffffff;
-  border-radius: 18px;
-  padding: 36px 32px;
-  text-align: center;
-  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.25);
-}
-
-.login-mini-icon {
-  font-size: 1.1rem;
-  color: #1e7e34;
-  margin-bottom: 6px;
-}
-
-.login-card h1 {
-  font-size: 1.55rem;
-  color: #1f2937;
-  margin-bottom: 6px;
-}
-
-.subtitle {
-  font-size: 0.9rem;
-  color: #6b7280;
-  margin-bottom: 24px;
-}
-
-.login-form {
-  display: flex;
-  flex-direction: column;
-  gap: 14px;
-}
-
-.login-form input {
-  width: 100%;
-  padding: 12px 14px;
-  border: 1px solid #d1d5db;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  outline: none;
-}
-
-.login-form input:focus {
-  border-color: #1e7e34;
-}
-
-.btn-primary,
-.btn-secondary {
-  width: 100%;
-  padding: 12px;
-  background: #1e7e34;
-  color: #ffffff;
-  border: none;
-  border-radius: 8px;
-  font-size: 0.95rem;
-  font-weight: 700;
-  cursor: pointer;
-}
-
-.btn-primary:hover,
-.btn-secondary:hover {
-  background: #166528;
-}
-
-.divider {
-  font-size: 0.8rem;
-  color: #6b7280;
-  font-weight: 600;
-  margin: 2px 0;
-}
-
-@media (max-width: 860px) {
-  .overlay-container {
-    grid-template-columns: 1fr;
-  }
-}
-
-  
-/* FIX DASHBOARD EXCESSIVE SPACING */
-#dashboard .container {
-    height: auto !important;
-    min-height: 0 !important;
-    padding-top: 10px !important;
-    padding-bottom: 0 !important;
-}
-
-#dashboard #welcome {
-    margin-top: 0 !important;
-    margin-bottom: 10px !important;
-}
-
-#dashboard #notification {
-    margin-bottom: 0 !important;
-}
-
-#dashboard #adminPanel {
-    height: auto !important;
-    min-height: 0 !important;
-    margin-top: 0 !important;
-    padding-top: 0 !important;
-}
-
-#dashboard .section {
-    margin-top: 10px !important;
-}
-
-  /* REMOVE BACKGROUND IMAGE FROM MAIN DASHBOARD */
-#dashboard {
-  background-image: none !important;
-  background: #f4f7f5 !important;
-}
-
-#dashboard::before,
-#dashboard::after {
-  background-image: none !important;
-}
-/* AYUSIN ANG SOBRANG LAKING ESPASYO */
-#dashboard {
-  min-height: auto !important;
-  height: auto !important;
-}
-
-#dashboard .container {
-  padding-top: 15px !important;
-  padding-bottom: 20px !important;
-}
-
-#notification {
-  margin-bottom: 15px !important;
-}
-#welcome {
-  margin: 0 0 8px !important;
-  font-size: 22px !important;
-}
-
-#notification {
-  padding: 8px 12px !important;
-  margin: 0 0 15px !important;
-}
-/* PAGDIDIKITIN ANG NOTIFICATION AT AVAILABLE TOOLS */
-#dashboard .container {
-  padding-bottom: 0 !important;
-}
-
-#dashboard #notification {
-  margin-bottom: 0 !important;
-}
-
-#dashboard #availableToolsSection {
-  margin-top: 0 !important;
-  padding-top: 10px !important;
-}
-/* HIDE AVAILABLE TOOLS DURING LOGIN */
-body:not(.logged-in) #tools,
-body:not(.logged-in) #toolsSection,
-body:not(.logged-in) .tools-grid,
-body:not(.logged-in) #availableTools {
-  display: none !important;
-}
-  
 </style>
 
 </head>
@@ -1766,8 +1432,6 @@ body:not(.logged-in) #availableTools {
 
 </div>
 
-     </div>
-
     <!-- ADMIN SET PASSWORD FORM -->
     <div id="adminResetPasswordForm"
          style="display:none; margin-top:20px; padding:20px;
@@ -1807,15 +1471,13 @@ body:not(.logged-in) #availableTools {
 
     </div>
 
-  </div>
-
-</div>
 <!-- TOOLS -->
 
-<div class="section" id="availableToolsSection">
+<div class="section">
   <h2>🛠️ Available Tools</h2>
   <div class="tools-grid" id="tools"></div>
 </div>
+
 <!-- ADD TOOLS -->
 
 
