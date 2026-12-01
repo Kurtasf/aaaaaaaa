@@ -1010,6 +1010,117 @@ body > header {
     min-width: 650px;
   }
 }
+  
+/* PROFESSIONAL LOGIN LAYOUT */
+#authLayout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  align-items: center;
+  gap: 40px;
+  padding: 45px 7%;
+}
+
+.auth-brand {
+  color: white;
+  max-width: 650px;
+  padding: 30px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+
+.brand-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 55px;
+}
+
+.brand-heading h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand-icon {
+  font-size: 55px;
+}
+
+.gold-text {
+  color: #f2cf72;
+}
+
+.brand-welcome h2 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.brand-welcome p {
+  font-size: 16px;
+  margin: 12px 0;
+}
+
+.brand-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.brand-features div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.brand-features span {
+  font-size: 25px;
+}
+
+.brand-footer {
+  margin-top: 55px;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.auth-side {
+  width: 100%;
+}
+
+#loginPage,
+#signupPage {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+@media (max-width: 850px) {
+  #authLayout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 25px 15px;
+  }
+
+  .auth-brand {
+    text-align: center;
+    margin: auto;
+  }
+
+  .brand-heading,
+  .brand-features {
+    justify-content: center;
+  }
+
+  .brand-heading {
+    margin-bottom: 20px;
+  }
+
+  .brand-footer {
+    margin-top: 20px;
+  }
+}
+
 
 </style>
 
