@@ -1428,6 +1428,51 @@ body > header {
   </div>
 
 </div>
+
+     </div>
+
+    <!-- ADMIN SET PASSWORD FORM -->
+    <div id="adminResetPasswordForm"
+         style="display:none; margin-top:20px; padding:20px;
+                background:#f6f9f7; border:1px solid #dce5e0;
+                border-radius:12px;">
+
+      <h3>🔐 SET NEW USER PASSWORD</h3>
+
+      <p>Selected Account:</p>
+      <strong id="adminResetUserEmail"></strong>
+
+      <input
+        type="password"
+        id="adminNewPassword"
+        placeholder="Enter New Password"
+        style="width:100%;"
+      >
+
+      <input
+        type="password"
+        id="adminConfirmNewPassword"
+        placeholder="Confirm New Password"
+        style="width:100%;"
+      >
+
+      <p id="adminResetMessage"></p>
+
+      <button onclick="submitAdminResetPassword()">
+        UPDATE PASSWORD
+      </button>
+
+      <button
+        onclick="cancelAdminResetPassword()"
+        style="background:#64748b;">
+        CANCEL
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
 <!-- TOOLS -->
 
 <div class="section">
