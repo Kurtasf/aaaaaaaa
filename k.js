@@ -135,8 +135,14 @@ function getLoginLocation() {
 
 
 function sendLoginNotification(email, status, userName) {
+  if (!EMAIL_NOTIFICATIONS_ENABLED) {
+    console.log("Email notifications are disabled.");
+    return;
+  }
+
   console.log("Starting login notification...");
 
+  getLoginLocation()
   getLoginLocation()
     .then(function(location) {
       console.log("Location received:", location);
