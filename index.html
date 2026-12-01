@@ -595,6 +595,164 @@ textarea:focus {
     border-color: #d4af37;
     box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
 }
+  
+/* =================================
+   NEW PROFESSIONAL LOGIN DESIGN
+   ================================= */
+
+/* ORIGINAL BUILDING BACKGROUND - KEEP */
+body {
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(10, 25, 22, 0.68),
+      rgba(10, 25, 22, 0.25)
+    ),
+    url("927641465_1792232678744451_5029323685331289626_n.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* HIDE OLD DECORATIVE EFFECTS */
+.ieti-new-background,
+#dashboard .dashboard-lightning {
+  display: none !important;
+}
+
+/* LOGIN AND SIGNUP CARDS */
+#loginPage,
+#signupPage {
+  width: min(420px, calc(100% - 36px));
+  margin: 8vh 9% 8vh auto;
+  padding: 38px 32px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 22px;
+  box-shadow: 0 20px 55px rgba(0,0,0,0.28);
+  color: #26332f;
+}
+
+#loginPage h2,
+#signupPage h2 {
+  color: #123f32;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+}
+
+#loginPage input,
+#signupPage input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #f7f9f8;
+  border: 1px solid #d5dfda;
+  border-radius: 10px;
+  color: #26332f;
+}
+
+#loginPage input:focus,
+#signupPage input:focus {
+  border-color: #16845f;
+  box-shadow: 0 0 0 3px rgba(22,132,95,0.12);
+}
+
+/* PROFESSIONAL BUTTONS */
+#loginPage button,
+#signupPage button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: linear-gradient(135deg, #124c3b, #16845f);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(18,76,59,0.2);
+}
+
+#loginPage button:hover,
+#signupPage button:hover {
+  background: #0d382c;
+  transform: translateY(-2px);
+}
+
+/* CLEAN DASHBOARD */
+#dashboard {
+  background: #f3f6f5 !important;
+  color: #26332f;
+}
+
+header {
+  background: #123f32;
+  color: white;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+}
+
+nav {
+  background: #ffffff;
+  border-bottom: 1px solid #dce5e0;
+}
+
+nav strong {
+  color: #16845f;
+}
+
+.section {
+  background: #ffffff;
+  border: 1px solid #e1e9e5;
+  border-radius: 15px;
+  border-left: 4px solid #16845f;
+}
+
+.section h2,
+#welcome {
+  color: #123f32;
+}
+
+.card {
+  border: 1px solid #e1e9e5;
+  border-top: 4px solid #16845f;
+  border-radius: 14px;
+}
+
+th {
+  background: #123f32;
+  color: white;
+}
+
+/* GENERAL BUTTONS */
+button {
+  background: #16845f;
+  color: white;
+  border: none;
+  border-radius: 9px;
+}
+
+button:hover {
+  background: #105c43;
+  color: white;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #loginPage,
+  #signupPage {
+    margin: 35px auto;
+    padding: 28px 22px;
+  }
+
+  body {
+    background-position: center;
+    background-attachment: scroll;
+  }
+}
+
 </style>
 
 </head>
