@@ -700,32 +700,169 @@ window.login = login;
 window.showSignup = showSignup;
 window.signup = signup;
 
-async function adminResetPassword(email) {
-    const adminUID = "3lzOvXcSwveDgD0cEP9T0i0lvgs2";
+let selectedAdminResetUID = null;
+let selectedAdminResetEmail = "";
 
-    if (!auth.currentUser || auth.currentUser.uid !== adminUID) {
-        alert("Access denied! Admin only.");
-        return;
-    }
+const ADMIN_WORKER_URL =
+  "https://tool-borrowing-admin.ietisysteminv.workers.dev";
 
-    if (!email) {
-        alert("Email address not found!");
-        return;
-    }
+// OPEN ADMIN PASSWORD FORM
+function adminResetPassword(uid, email) {
 
-    if (!confirm("Send password reset email to " + email + "?")) {
-        return;
-    }
+  const adminUID = "3lzOvXcSwveDgD0cEP9T0i0lvgs2";
 
-    try {
-        await auth.sendPasswordResetEmail(email);
-        alert("Password reset email successfully sent to " + email);
-    } catch (error) {
-        console.error("Reset password error:", error);
-        alert("Error: " + error.message);
-    }
+  if (!auth.currentUser || auth.currentUser.uid !== adminUID) {
+    alert("Access denied! Admin only.");
+    return;
+  }
+
+  if (!uid || uid === adminUID) {
+    alert("Invalid account selected!");
+    return;
+  }
+
+  selectedAdminResetUID = uid;
+  selectedAdminResetEmail = email || "Selected User";
+
+  document.getElementById("adminResetUserEmail").innerText =
+    selectedAdminResetEmail;
+
+  document.getElementById("adminNewPassword").value = "";
+  document.getElementById("adminConfirmNewPassword").value = "";
+
+  document.getElementById("adminResetMessage").innerText = "";
+
+  const form = document.getElementById("adminResetPasswordForm");
+
+  form.style.display = "block";
+
+  form.scrollIntoView({
+    behavior: "smooth",
+    block: "center"
+  });
 }
 
+
+// SUBMIT NEW PASSWORD
+async function submitAdminResetPassword() {
+
+  const adminUID = "3lzOvXcSwveDgD0cEP9T0i0lvgs2";
+
+  if (!auth.currentUser || auth.currentUser.uid !== adminUID) {
+    alert("Access denied! Admin only.");
+    return;
+  }
+
+  if (!selectedAdminResetUID) {
+    alert("Please select an account first!");
+    return;
+  }
+
+  const newPassword =
+    document.getElementById("adminNewPassword").value;
+
+  const confirmPassword =
+    document.getElementById("adminConfirmNewPassword").value;
+
+  const message =
+    document.getElementById("adminResetMessage");
+
+  const strongPassword =
+    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!*])[A-Za-z\d@#$!*]{8,}$/;
+
+  if (!newPassword || !confirmPassword) {
+    message.style.color = "red";
+    message.innerText = "Please complete both password fields!";
+    return;
+  }
+
+  if (!strongPassword.test(newPassword)) {
+    message.style.color = "red";
+    message.innerText =
+      "Password must have 8 characters, uppercase, lowercase, number, and special character (@#$!*).";
+    return;
+  }
+
+  if (newPassword !== confirmPassword) {
+    message.style.color = "red";
+    message.innerText = "Passwords do not match!";
+    return;
+  }
+
+  if (!confirm(
+    "Are you sure you want to change the password for " +
+    selectedAdminResetEmail + "?"
+  )) {
+    return;
+  }
+
+  try {
+
+    message.style.color = "blue";
+    message.innerText = "Updating password...";
+
+    const token = await auth.currentUser.getIdToken();
+
+    const response = await fetch(
+      ADMIN_WORKER_URL + "/users/" +
+      encodeURIComponent(selectedAdminResetUID) +
+      "/reset-password",
+      {
+        method: "POST",
+
+        headers: {
+          Authorization: "Bearer " + token,
+          "Content-Type": "application/json"
+        },
+
+        body: JSON.stringify({
+          newPassword: newPassword
+        })
+      }
+    );
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.error || "Unable to update password."
+      );
+    }
+
+    message.style.color = "green";
+    message.innerText = "Password successfully updated!";
+
+    document.getElementById("adminNewPassword").value = "";
+    document.getElementById("adminConfirmNewPassword").value = "";
+
+  } catch (error) {
+
+    console.error("Admin Password Update Error:", error);
+
+    message.style.color = "red";
+    message.innerText = error.message || "Password update failed.";
+
+  }
+}
+
+
+// CANCEL PASSWORD FORM
+function cancelAdminResetPassword() {
+
+  selectedAdminResetUID = null;
+  selectedAdminResetEmail = "";
+
+  document.getElementById("adminResetPasswordForm").style.display = "none";
+
+  document.getElementById("adminNewPassword").value = "";
+  document.getElementById("adminConfirmNewPassword").value = "";
+  document.getElementById("adminResetMessage").innerText = "";
+
+}
+
+window.adminResetPassword = adminResetPassword;
+window.submitAdminResetPassword = submitAdminResetPassword;
+window.cancelAdminResetPassword = cancelAdminResetPassword;
 // Make function accessible to HTML onclick
 window.adminResetPassword = adminResetPassword;
 
