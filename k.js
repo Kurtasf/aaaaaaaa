@@ -134,23 +134,23 @@ function getLoginLocation() {
 }
 
 
+
 function sendLoginNotification(email, status, userName) {
   if (!EMAIL_NOTIFICATIONS_ENABLED) {
     console.log("Email notifications are disabled.");
     return;
   }
 
+  if (!window.emailjs) {
+    console.warn("EmailJS is unavailable.");
+    return;
+  }
+
   console.log("Starting login notification...");
 
-  
   getLoginLocation()
     .then(function(location) {
       console.log("Location received:", location);
-
-      if (!EMAIL_NOTIFICATIONS_ENABLED) {
-        console.log("Email notifications are disabled.");
-        return;
-      }
 
       return emailjs.send(
         "service_hd2xf9m",
@@ -180,6 +180,7 @@ function sendLoginNotification(email, status, userName) {
       console.error("LOGIN NOTIFICATION ERROR:", error);
     });
 }
+
 
 // SEND SMS LOGIN NOTIFICATION
 async function sendSMSLoginNotification(user) {
