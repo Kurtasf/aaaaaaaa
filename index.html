@@ -1237,6 +1237,29 @@ body > header {
 <!-- CHANGE PASSWORD - ALL USERS -->
 <!-- MAIN DASHBOARD -->
 <div id="dashboard" style="display:none;">
+  <!-- CHANGE PASSWORD SECTION -->
+<div id="changePasswordSection" class="section" style="display:none;">
+
+  <h2>🔐 CHANGE PASSWORD</h2>
+
+  <input type="password" id="currentPassword"
+         placeholder="Current Password">
+
+  <input type="password" id="newPassword"
+         placeholder="New Password">
+
+  <input type="password" id="confirmNewPassword"
+         placeholder="Confirm New Password">
+
+  <p id="passwordChangeMessage"></p>
+
+  <button onclick="changeMyPassword()">UPDATE PASSWORD</button>
+
+  <button onclick="document.getElementById('changePasswordSection').style.display='none'">
+    CANCEL
+  </button>
+
+</div>
 
 <header>
   🔧 TOOL BORROWING SYSTEM
