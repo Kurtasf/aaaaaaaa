@@ -613,39 +613,28 @@ async function enableLoginNotifications() {
 
 
 
+
 async function changeMyPassword() {
-    const user = auth.currentUser;
+  const user = auth.currentUser;
 
-    if (!user) {
-        alert("Please login first!");
-        return;
-    }
+  if (!user) {
+    alert("Please login first!");
+    return;
+  }
 
-    const currentInput = document.getElementById("currentPassword");
-    const newInput = document.getElementById("newPassword");
-    const confirmInput = document.getElementById("confirmNewPassword");
-    const message = document.getElementById("passwordChangeMessage");
+  const currentInput = document.getElementById("currentPassword");
+  const newInput = document.getElementById("newPassword");
+  const confirmInput = document.getElementById("confirmNewPassword");
+  const message = document.getElementById("passwordChangeMessage");
 
-    if (!currentInput || !newInput || !confirmInput || !message) {
-        console.error("Missing password form element:", {
-            currentPassword: !!currentInput,
-            newPassword: !!newInput,
-            confirmNewPassword: !!confirmInput,
-            passwordChangeMessage: !!message
-        });
+  if (!currentInput || !newInput || !confirmInput || !message) {
+    alert("Password form is incomplete. Please check the HTML IDs.");
+    return;
+  }
 
-        alert("Hindi makita ang Change Password form. Pakicheck ang HTML IDs.");
-        return;
-    }
-
-    const currentPassword = currentInput.value;
-    const newPassword = newInput.value;
-    const confirmPassword = confirmInput.value;
-
-    // Iwan ang natitirang validation at Firebase update code mo dito.
-}
-
-
+  const currentPassword = currentInput.value;
+  const newPassword = newInput.value;
+  const confirmPassword = confirmInput.value;
 
   const strongPassword =
     /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!*])[A-Za-z\d@#$!*]{8,}$/;
@@ -656,7 +645,8 @@ async function changeMyPassword() {
   }
 
   if (!strongPassword.test(newPassword)) {
-    message.innerText = "Password must contain 8 characters, uppercase, lowercase, number, and special character!";
+    message.innerText =
+      "Password must contain 8 characters, uppercase, lowercase, number, and special character!";
     return;
   }
 
@@ -678,15 +668,14 @@ async function changeMyPassword() {
       );
 
     await user.reauthenticateWithCredential(credential);
-
     await user.updatePassword(newPassword);
 
     message.style.color = "green";
     message.innerText = "Password successfully changed!";
 
-    document.getElementById("currentPassword").value = "";
-    document.getElementById("newPassword").value = "";
-    document.getElementById("confirmNewPassword").value = "";
+    currentInput.value = "";
+    newInput.value = "";
+    confirmInput.value = "";
 
   } catch (error) {
     console.error("Change password error:", error);
@@ -704,107 +693,6 @@ async function changeMyPassword() {
 }
 
 window.changeMyPassword = changeMyPassword;
-
-
-function toggleMyPasswordForm() {
-  const form = document.getElementById("myPasswordForm");
-
-  if (form.style.display === "none") {
-    form.style.display = "block";
-  } else {
-    form.style.display = "none";
-  }
-}
-
-
-
-async function adminResetPassword(uid) {
-
-  const adminUID = "3lzOvXcSwveDgD0cEP9T0i0lvgs2";
-
-  // Check admin access
-  if (!auth.currentUser ||
-      auth.currentUser.uid !== adminUID) {
-    alert("Access denied! Admin only.");
-    return;
-  }
-
-  if (!uid || uid === adminUID) {
-    alert("Invalid account selected!");
-    return;
-  }
-
-  const newPassword = prompt(
-    "Enter NEW PASSWORD for this user:"
-  );
-
-  if (!newPassword) return;
-
-  const strongPassword =
-    /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@#$!*])[A-Za-z\d@#$!*]{8,}$/;
-
-  if (!strongPassword.test(newPassword)) {
-    alert(
-      "Password must contain:\n" +
-      "- Minimum 8 characters\n" +
-      "- Uppercase letter\n" +
-      "- Lowercase letter\n" +
-      "- Number\n" +
-      "- Special character (@#$!*)"
-    );
-    return;
-  }
-
-  const confirmReset = confirm(
-    "Are you sure you want to reset this user's password?"
-  );
-
-  if (!confirmReset) return;
-
-  try {
-
-    const token = await auth.currentUser.getIdToken();
-
-    const response = await fetch(
-      ADMIN_WORKER_URL + "/users/" +
-      encodeURIComponent(uid) + "/reset-password",
-      {
-        method: "POST",
-        headers: {
-          Authorization: "Bearer " + token,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          newPassword: newPassword
-        })
-      }
-    );
-
-    const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(
-        result.error || "Password reset failed."
-      );
-    }
-
-    alert(
-      "SUCCESS!\n\n" +
-      "User password has been successfully reset."
-    );
-
-  } catch (error) {
-
-    console.error("Admin Reset Password Error:", error);
-
-    alert(
-      "FAILED TO RESET PASSWORD!\n" +
-      error.message
-    );
-  }
-}
-
-window.adminResetPassword = adminResetPassword;
 
 
 
