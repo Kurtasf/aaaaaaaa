@@ -1268,7 +1268,9 @@ body > header {
 <nav>
   <button onclick="showMyHistory()">MY BORROWING HISTORY</button>
   <input id="search" placeholder="Search tools..." oninput="showTools()">
-  <button onclick="changeMyPassword()">CHANGE PASSWORD</button>
+  <button onclick="document.getElementById('changePasswordSection').style.display='block'; document.getElementById('changePasswordSection').scrollIntoView({behavior:'smooth'});">
+  CHANGE PASSWORD
+</button>
   <button onclick="logout()">LOGOUT</button>
 </nav>
 
