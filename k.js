@@ -703,7 +703,8 @@ window.signup = signup;
 let selectedAdminResetUID = null;
 let selectedAdminResetEmail = "";
 
-
+const ADMIN_WORKER_URL =
+  "https://tool-borrowing-admin.ietisysteminv.workers.dev";
 
 // OPEN ADMIN PASSWORD FORM
 function adminResetPassword(uid, email) {
