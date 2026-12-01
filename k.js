@@ -365,6 +365,8 @@ function signup() {
 
 // CHECK AND RESTORE FIREBASE LOGIN SESSION
 
+// CHECK AND RESTORE FIREBASE LOGIN SESSION
+
 auth.onAuthStateChanged(async function(firebaseUser) {
 
   const dashboard = document.getElementById("dashboard");
@@ -397,9 +399,17 @@ auth.onAuthStateChanged(async function(firebaseUser) {
       JSON.stringify(user)
     );
 
-    loginPage.style.display = "none";
-    signupPage.style.display = "none";
-    dashboard.style.display = "block";
+    if (loginPage) {
+      loginPage.style.display = "none";
+    }
+
+    if (signupPage) {
+      signupPage.style.display = "none";
+    }
+
+    if (dashboard) {
+      dashboard.style.display = "block";
+    }
 
     openDashboard();
 
@@ -425,7 +435,9 @@ auth.onAuthStateChanged(async function(firebaseUser) {
     if (loginPage) {
       loginPage.style.display = "block";
     }
-}
+  }
+
+});
 
 
 // OPEN DASHBOARD
