@@ -1,6 +1,76 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tool Borrowing System</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="page-wrapper">
+    <div class="overlay-container">
+      <!-- Left Green Panel -->
+      <section class="left-panel">
+        <div class="brand-header">
+          <div class="brand-title">TOOL</div>
+          <div class="brand-row">
+            <span class="icon-tools" aria-hidden="true">⚒</span>
+            <span class="brand-title">BORROWING</span>
+          </div>
+          <div class="brand-title brand-accent">SYSTEM</div>
+        </div>
+
+        <div class="welcome-block">
+          <h2>Welcome to the</h2>
+          <h3>Tool Borrowing System</h3>
+          <p>Smart inventory. Better management.</p>
+          <p>A more organized workspace.</p>
+        </div>
+
+        <div class="features-row">
+          <div class="feature-item">
+            <span class="feature-icon" aria-hidden="true">🛡</span>
+            <span>Secure<br />Access</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon" aria-hidden="true">📦</span>
+            <span>Real-Time<br />Inventory</span>
+          </div>
+          <div class="feature-item">
+            <span class="feature-icon" aria-hidden="true">📊</span>
+            <span>Efficient<br />Management</span>
+          </div>
+        </div>
+
+        <footer class="panel-footer">
+          Tool Borrowing System | School Equipment Management
+        </footer>
+      </section>
+
+      <!-- Right Login Card -->
+      <section class="right-panel">
+        <div class="login-card">
+          <div class="login-mini-icon" aria-hidden="true">⚒</div>
+          <h1>Login to Your Account</h1>
+          <p class="subtitle">Enter your credentials to continue</p>
+
+          <form class="login-form">
+            <input type="text" placeholder="Email or Phone number" required />
+            <input type="password" placeholder="Password" required />
+            <button type="submit" class="btn-primary">→ LOGIN</button>
+            <div class="divider">OR</div>
+            <button type="button" class="btn-secondary">+ Create New Account</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+</body>
+</html>
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
@@ -1251,7 +1321,204 @@ body > header {
 #dashboard > .section {
   margin-top: 12px !important;
 }
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
 
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  background: url("building-bg.jpg") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.overlay-container {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+/* Left Green Overlay Panel */
+.left-panel {
+  background: rgba(25, 118, 52, 0.84);
+  backdrop-filter: blur(2px);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 36px 40px 24px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+.brand-title {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.icon-tools {
+  font-size: 1.75rem;
+}
+
+.brand-accent {
+  color: #f6d55c;
+}
+
+.welcome-block {
+  margin-top: 26px;
+}
+
+.welcome-block h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.welcome-block h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #f6d55c;
+  margin-bottom: 10px;
+}
+
+.welcome-block p {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.features-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.feature-icon {
+  font-size: 1.25rem;
+}
+
+.panel-footer {
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Right Login Card */
+.right-panel {
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 36px 32px;
+  text-align: center;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.25);
+}
+
+.login-mini-icon {
+  font-size: 1.1rem;
+  color: #1e7e34;
+  margin-bottom: 6px;
+}
+
+.login-card h1 {
+  font-size: 1.55rem;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.login-form input:focus {
+  border-color: #1e7e34;
+}
+
+.btn-primary,
+.btn-secondary {
+  width: 100%;
+  padding: 12px;
+  background: #1e7e34;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  background: #166528;
+}
+
+.divider {
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-weight: 600;
+  margin: 2px 0;
+}
+
+@media (max-width: 860px) {
+  .overlay-container {
+    grid-template-columns: 1fr;
+  }
+}
 
 </style>
 
