@@ -19,9 +19,13 @@ const db = firebase.firestore();
 
 console.log("Firebase connected successfully!");
 
-emailjs.init({
-  publicKey: "9gKHyE7RdKUjDC-SW"
-});
+if (window.emailjs) {
+  emailjs.init({
+    publicKey: "9gKHyE7RdKUjDC-SW"
+  });
+} else {
+  console.warn("EmailJS unavailable. Continuing without email notifications.");
+}
 
   
 // GET DEVICE LOCATION
