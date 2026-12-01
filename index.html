@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -8,6 +9,20 @@
 
   <link rel="icon" type="image/png" href="ietis.png">
 <style>
+  /* Itago ang Available Tools sa login screen */
+#authLayout .tools-grid,
+#authLayout #tools,
+#loginPage .tools-grid,
+#loginPage #tools {
+  display: none !important;
+}
+  /* Itago ang Available Tools section */
+.available-tools, 
+div:has(.available-tools),
+[class*="Available Tools"] {
+    display: none !important;
+}
+
 * {
   box-sizing: border-box;
 }
@@ -25,9 +40,11 @@ body {
 
 /* HIDE BACKGROUND IMAGE INSIDE DASHBOARD */
 #dashboard {
-  min-height: 100vh;
+  min-height: auto;
+  height: auto;
   background: #f4f7f4;
 }
+
   
 /* HEADER */
 header {
@@ -112,11 +129,35 @@ button:hover {
   border: 1px solid #dcedc8;
   box-shadow: 0 12px 35px rgba(46,125,50,0.15);
 }
-
+#loginPage,
+#signupPage {
+    max-width: 400px;
+    margin: 75px auto;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.92);
+    text-align: center;
+    border-radius: 18px;
+    border: 1px solid #dcedc8;
+    box-shadow: 0 12px 35px rgba(46,125,50,0.1);
+}
+  
 #loginPage h2,
 #signupPage h2 {
   color: #2e7d32;
   font-size: 28px;
+}
+
+#loginPage,
+#signupPage {
+    max-width: 400px;
+    margin: 75px auto;
+    padding: 35px;
+    background: rgba(255, 255, 255, 0.96);
+    text-align: center;
+    border-radius: 24px;
+    border: 1px solid #c8e6b9;
+    box-shadow: 0 15px 40px rgba(80, 140, 65, 0.16);
+    backdrop-filter: blur(12px);
 }
 
 #loginPage input,
@@ -153,12 +194,13 @@ button:hover {
 /* SECTIONS */
 .section {
   background: rgba(255,255,255,0.96);
-  margin-top: 22px;
-  padding: 23px;
+  margin-top: 8px;  /* ← pinaliit ko */
+  padding: 15px;    /* ← pinaliit din */
   border-radius: 15px;
   border: 1px solid #e0eee0;
   box-shadow: 0 5px 18px rgba(0,0,0,0.06);
 }
+
 
 .section h2 {
   color: #2e7d32;
@@ -237,11 +279,14 @@ tr:hover {
 }
 
 #notification {
-  background: #f1f8e9;
-  padding: 15px;
-  border-left: 4px solid #43a047;
-  border-radius: 8px;
+  background: #edf8f2;
+  border-left: 4px solid #20a36e;
+  color: #245440;
+  border-radius: 9px;
+  padding: 8px 12px; /* ← mas maliit na taas */
+  margin: 5px 0 15px; /* ← mas dikit sa taas at baba */
 }
+
 
 /* SMALL TEXT */
 .small {
@@ -482,21 +527,24 @@ tr:hover {
 }
 /* IETI GREEN AND CREAM BACKGROUND */
 #dashboard {
-    background:
-        repeating-linear-gradient(
-            135deg,
-            rgba(255, 255, 255, 0.18) 0px,
-            rgba(255, 255, 255, 0.18) 35px,
-            transparent 35px,
-            transparent 90px
-        ),
-        linear-gradient(
-            135deg,
-            #f8f5dc,
-            #e4f1c5,
-            #d1e8a8
-        );
+  min-height: auto;
+  height: auto;
+  background:
+    repeating-linear-gradient(
+      135deg,
+      rgba(255, 255, 255, 0.18) 0px,
+      rgba(255, 255, 255, 0.18) 35px,
+      transparent 35px,
+      transparent 90px
+    ),
+    linear-gradient(
+      135deg,
+      #f8f5dc,
+      #e4f1c5,
+      #d1e8a8
+    );
 }
+
   /* IETI MODERN GREEN THEME */
 
 #dashboard {
@@ -571,6 +619,949 @@ textarea:focus {
     border-color: #d4af37;
     box-shadow: 0 0 8px rgba(212, 175, 55, 0.35);
 }
+  
+/* =================================
+   NEW PROFESSIONAL LOGIN DESIGN
+   ================================= */
+
+/* ORIGINAL BUILDING BACKGROUND - KEEP */
+body {
+  background-image:
+    linear-gradient(
+      110deg,
+      rgba(10, 25, 22, 0.68),
+      rgba(10, 25, 22, 0.25)
+    ),
+    url("927641465_1792232678744451_5029323685331289626_n.png");
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  font-family: 'Segoe UI', Arial, sans-serif;
+}
+
+/* HIDE OLD DECORATIVE EFFECTS */
+.ieti-new-background,
+#dashboard .dashboard-lightning {
+  display: none !important;
+}
+
+/* LOGIN AND SIGNUP CARDS */
+#loginPage,
+#signupPage {
+  width: min(420px, calc(100% - 36px));
+  margin: 8vh 9% 8vh auto;
+  padding: 38px 32px;
+  background: rgba(255, 255, 255, 0.94);
+  backdrop-filter: blur(14px);
+  border: 1px solid rgba(255,255,255,0.7);
+  border-radius: 22px;
+  box-shadow: 0 20px 55px rgba(0,0,0,0.28);
+  color: #26332f;
+}
+
+#loginPage h2,
+#signupPage h2 {
+  color: #123f32;
+  font-size: 28px;
+  font-weight: 750;
+  letter-spacing: 0.4px;
+}
+
+#loginPage input,
+#signupPage input {
+  width: 100%;
+  padding: 14px;
+  margin: 9px 0;
+  background: #f7f9f8;
+  border: 1px solid #d5dfda;
+  border-radius: 10px;
+  color: #26332f;
+}
+
+#loginPage input:focus,
+#signupPage input:focus {
+  border-color: #16845f;
+  box-shadow: 0 0 0 3px rgba(22,132,95,0.12);
+}
+
+/* PROFESSIONAL BUTTONS */
+#loginPage button,
+#signupPage button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 12px;
+  background: linear-gradient(135deg, #124c3b, #16845f);
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  box-shadow: 0 5px 14px rgba(18,76,59,0.2);
+}
+
+#loginPage button:hover,
+#signupPage button:hover {
+  background: #0d382c;
+  transform: translateY(-2px);
+}
+
+/* CLEAN DASHBOARD */
+#dashboard {
+  background: #f3f6f5 !important;
+  color: #26332f;
+}
+
+header {
+  background: #123f32;
+  color: white;
+  box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+}
+
+nav {
+  background: #ffffff;
+  border-bottom: 1px solid #dce5e0;
+}
+
+nav strong {
+  color: #16845f;
+}
+
+.section {
+  background: #ffffff;
+  border: 1px solid #e1e9e5;
+  border-radius: 15px;
+  border-left: 4px solid #16845f;
+}
+
+.section h2,
+#welcome {
+  color: #123f32;
+}
+
+.card {
+  border: 1px solid #e1e9e5;
+  border-top: 4px solid #16845f;
+  border-radius: 14px;
+}
+
+th {
+  background: #123f32;
+  color: white;
+}
+
+/* GENERAL BUTTONS */
+button {
+  background: #16845f;
+  color: white;
+  border: none;
+  border-radius: 9px;
+}
+
+button:hover {
+  background: #105c43;
+  color: white;
+}
+
+/* MOBILE */
+@media (max-width: 600px) {
+  #loginPage,
+  #signupPage {
+    margin: 35px auto;
+    padding: 28px 22px;
+  }
+
+  body {
+    background-position: center;
+    background-attachment: scroll;
+  }
+}
+
+/* =====================================
+   PROFESSIONAL INVENTORY DASHBOARD
+   ===================================== */
+
+/* DASHBOARD BACKGROUND */
+#dashboard {
+  background: #f3f6f5 !important;
+  min-height: auto;
+  height: auto;
+  color: #26332f;
+}
+
+
+/* MAIN HEADER */
+body > header {
+  background: linear-gradient(120deg, #102f27, #145b45);
+  color: #ffffff;
+  padding: 22px 30px;
+  font-size: 23px;
+  font-weight: 750;
+  letter-spacing: 0.5px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.12);
+  border-bottom: 3px solid #28a879;
+}
+
+/* DASHBOARD NAVIGATION */
+#dashboard nav {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 25px;
+  background: #ffffff;
+  border-bottom: 1px solid #e0e8e4;
+  box-shadow: 0 3px 12px rgba(0,0,0,0.04);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+#dashboard nav strong {
+  color: #145b45 !important;
+  font-size: 19px;
+  white-space: nowrap;
+}
+
+#dashboard nav input {
+  flex: 1;
+  min-width: 150px;
+  background: #f5f8f6;
+}
+
+/* DASHBOARD BUTTONS */
+#dashboard button {
+  background: #176b50;
+  color: #ffffff;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 16px;
+  font-size: 12px;
+  font-weight: 700;
+  box-shadow: 0 3px 8px rgba(20,91,69,0.12);
+  transition: 0.2s ease;
+}
+
+#dashboard button:hover {
+  background: #104632;
+  transform: translateY(-2px);
+}
+
+/* MAIN CONTENT */
+#dashboard .container {
+  max-width: 1450px;
+  margin: auto;
+  padding: 15px 20px;
+}
+
+#welcome {
+  font-size: 22px;
+  font-weight: 750;
+  color: #163f32;
+  margin: 0 0 2px; /* ← mas maliit na espasyo sa baba */
+}
+
+
+/* CONTENT SECTIONS */
+#dashboard .section {
+  background: #ffffff;
+  border: 1px solid #e4ebe7;
+  border-left: 5px solid #20845f;
+  border-radius: 14px;
+  padding: 25px;
+  margin-top: 22px;
+  box-shadow: 0 5px 18px rgba(25,60,45,0.05);
+}
+
+#dashboard .section h2 {
+  color: #164a38;
+  font-size: 21px;
+  font-weight: 750;
+  margin-top: 0;
+}
+
+/* LOGIN NOTIFICATION */
+#dashboard #notification {
+  background: #edf8f2;
+  border-left: 4px solid #20a36e;
+  color: #245440;
+  border-radius: 9px;
+  padding: 16px;
+}
+
+/* TOOL GRID */
+#dashboard .tools-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  gap: 22px;
+}
+
+/* TOOL CARDS */
+#dashboard .card {
+  background: #ffffff;
+  border: 1px solid #e2ebe6;
+  border-top: 4px solid #20845f;
+  border-radius: 14px;
+  padding: 17px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: 0.25s ease;
+}
+
+#dashboard .card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(20,91,69,0.12);
+}
+
+#dashboard .card img {
+  width: 100%;
+  height: 175px;
+  object-fit: contain;
+  background: #f5f8f6;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+#dashboard .card h3 {
+  color: #174c39;
+  font-size: 18px;
+  margin-bottom: 8px;
+}
+
+#dashboard .card p {
+  color: #64736b;
+  font-size: 14px;
+}
+
+/* TABLE DESIGN */
+#dashboard table {
+  border-collapse: separate;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  background: #ffffff;
+}
+
+#dashboard th {
+  background: #174b39;
+  color: #ffffff;
+  font-size: 13px;
+  letter-spacing: 0.3px;
+}
+
+#dashboard td {
+  color: #34443c;
+  font-size: 13px;
+  border-bottom: 1px solid #e8eeea;
+}
+
+#dashboard tr:hover {
+  background: #f1f8f4;
+}
+
+/* ADMIN PANEL */
+#dashboard #adminPanel .section {
+  border-left-color: #c69b35;
+}
+
+#dashboard #adminPanel .section h2 {
+  color: #174b39;
+}
+
+/* INPUTS */
+#dashboard input,
+#dashboard select,
+#dashboard textarea {
+  background: #f8faf9;
+  border: 1px solid #d8e3dd;
+  border-radius: 9px;
+  color: #26332f;
+}
+
+#dashboard input:focus,
+#dashboard select:focus,
+#dashboard textarea:focus {
+  border-color: #20845f;
+  box-shadow: 0 0 0 3px rgba(32,132,95,0.10);
+}
+
+/* BORROWING HISTORY SEARCH */
+#dashboard .borrow-history-search {
+  background: #f6f9f7;
+  border: 1px solid #e0e9e3;
+  border-radius: 12px;
+}
+
+/* MOBILE RESPONSIVE */
+@media (max-width: 700px) {
+  body > header {
+    padding: 18px;
+    font-size: 19px;
+  }
+
+  #dashboard nav {
+    position: relative;
+    padding: 12px;
+    gap: 8px;
+  }
+
+  #dashboard nav button {
+    font-size: 10px;
+    padding: 10px;
+  }
+
+  #dashboard nav strong {
+    font-size: 15px;
+  }
+
+  #dashboard .container {
+    padding: 13px;
+  }
+
+  #dashboard .section {
+    padding: 16px;
+  }
+
+  #dashboard .tools-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  #dashboard .card {
+    padding: 10px;
+  }
+
+  #dashboard .card img {
+    height: 120px;
+  }
+
+  #dashboard table {
+    min-width: 650px;
+  }
+}
+  
+/* PROFESSIONAL LOGIN LAYOUT */
+#authLayout {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 1fr 460px;
+  align-items: center;
+  gap: 40px;
+  padding: 45px 7%;
+}
+
+.auth-brand {
+  color: white;
+  max-width: 650px;
+  padding: 30px;
+  text-shadow: 0 2px 8px rgba(0,0,0,0.45);
+}
+
+.brand-heading {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  margin-bottom: 55px;
+}
+
+.brand-heading h1 {
+  margin: 0;
+  font-size: clamp(30px, 4vw, 52px);
+  font-weight: 800;
+  letter-spacing: 2px;
+}
+
+.brand-icon {
+  font-size: 55px;
+}
+
+.gold-text {
+  color: #f2cf72;
+}
+
+.brand-welcome h2 {
+  font-size: 28px;
+  margin: 10px 0;
+}
+
+.brand-welcome p {
+  font-size: 16px;
+  margin: 12px 0;
+}
+
+.brand-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  margin-top: 35px;
+}
+
+.brand-features div {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 14px;
+}
+
+.brand-features span {
+  font-size: 25px;
+}
+
+.brand-footer {
+  margin-top: 55px;
+  font-size: 12px;
+  opacity: 0.9;
+}
+
+.auth-side {
+  width: 100%;
+}
+
+#loginPage,
+#signupPage {
+  width: 100%;
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+@media (max-width: 850px) {
+  #authLayout {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 25px 15px;
+  }
+
+  .auth-brand {
+    text-align: center;
+    margin: auto;
+  }
+
+  .brand-heading,
+  .brand-features {
+    justify-content: center;
+  }
+
+  .brand-heading {
+    margin-bottom: 20px;
+  }
+
+  .brand-footer {
+    margin-top: 20px;
+  }
+}
+/* LEFT SIDE TEXT COLORS */
+.brand-welcome h2 {
+  color: #ffffff;
+}
+
+.brand-welcome h2 span {
+  color: #f2cf72;
+}
+
+.brand-welcome p {
+  color: #f5f5f5;
+}
+
+.brand-features strong {
+  color: #ffffff;
+}
+
+.brand-footer {
+  color: #f2cf72;
+}
+  
+/* ANIMATED GREEN RIBBON EFFECT - LEFT LOGIN PANEL */
+.auth-brand {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.auth-brand::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(5, 75, 38, 0.88),
+      rgba(12, 112, 57, 0.65),
+      rgba(20, 90, 45, 0.25),
+      transparent
+    ),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 65px,
+      rgba(126, 190, 45, 0.30) 66px,
+      rgba(126, 190, 45, 0.30) 95px,
+      transparent 96px,
+      transparent 125px
+    );
+
+  background-size: 100% 100%, 260px 260px;
+  animation: greenRibbonMove 16s linear infinite;
+}
+
+.auth-brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    120deg,
+    transparent 35%,
+    rgba(242, 207, 114, 0.12) 48%,
+    transparent 60%
+  );
+
+  background-size: 200% 100%;
+  animation: greenShimmer 7s ease-in-out infinite;
+}
+
+/* RIBBON MOVEMENT */
+@keyframes greenRibbonMove {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 260px 260px;
+  }
+}
+
+/* SOFT LIGHT ANIMATION */
+@keyframes greenShimmer {
+  0%, 100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0 0;
+  }
+}
+
+/* MOBILE ANIMATION */
+@media (prefers-reduced-motion: reduce) {
+  .auth-brand::before,
+  .auth-brand::after {
+    animation: none;
+  }
+}
+
+/* FIX: REMOVE EXCESSIVE DASHBOARD SPACE */
+#dashboard {
+  min-height: auto;
+  height: auto;
+}
+
+
+#dashboard .container {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-top: 15px !important;
+  padding-bottom: 5px !important;
+  margin-bottom: 0 !important;
+}
+
+#dashboard #notification {
+  margin-bottom: 0 !important;
+}
+
+#dashboard #adminPanel {
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#dashboard > .section {
+  margin-top: 12px !important;
+}
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html,
+body {
+  height: 100%;
+  width: 100%;
+}
+
+.page-wrapper {
+  min-height: 100vh;
+  width: 100%;
+  background: url("building-bg.jpg") center / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px;
+}
+
+.overlay-container {
+  width: 100%;
+  max-width: 1120px;
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 32px;
+  align-items: center;
+}
+
+/* Left Green Overlay Panel */
+.left-panel {
+  background: rgba(25, 118, 52, 0.84);
+  backdrop-filter: blur(2px);
+  color: #ffffff;
+  border-radius: 18px;
+  padding: 36px 40px 24px;
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.28);
+}
+
+.brand-title {
+  font-size: 2.35rem;
+  font-weight: 800;
+  letter-spacing: 1px;
+  line-height: 1.1;
+}
+
+.brand-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 4px 0;
+}
+
+.icon-tools {
+  font-size: 1.75rem;
+}
+
+.brand-accent {
+  color: #f6d55c;
+}
+
+.welcome-block {
+  margin-top: 26px;
+}
+
+.welcome-block h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.welcome-block h3 {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: #f6d55c;
+  margin-bottom: 10px;
+}
+
+.welcome-block p {
+  font-size: 0.98rem;
+  line-height: 1.5;
+  color: rgba(255, 255, 255, 0.92);
+}
+
+.features-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+  margin-top: 24px;
+}
+
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.feature-icon {
+  font-size: 1.25rem;
+}
+
+.panel-footer {
+  margin-top: 28px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+/* Right Login Card */
+.right-panel {
+  display: flex;
+  justify-content: center;
+}
+
+.login-card {
+  width: 100%;
+  max-width: 390px;
+  background: #ffffff;
+  border-radius: 18px;
+  padding: 36px 32px;
+  text-align: center;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.25);
+}
+
+.login-mini-icon {
+  font-size: 1.1rem;
+  color: #1e7e34;
+  margin-bottom: 6px;
+}
+
+.login-card h1 {
+  font-size: 1.55rem;
+  color: #1f2937;
+  margin-bottom: 6px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: #6b7280;
+  margin-bottom: 24px;
+}
+
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.login-form input {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  outline: none;
+}
+
+.login-form input:focus {
+  border-color: #1e7e34;
+}
+
+.btn-primary,
+.btn-secondary {
+  width: 100%;
+  padding: 12px;
+  background: #1e7e34;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-primary:hover,
+.btn-secondary:hover {
+  background: #166528;
+}
+
+.divider {
+  font-size: 0.8rem;
+  color: #6b7280;
+  font-weight: 600;
+  margin: 2px 0;
+}
+
+@media (max-width: 860px) {
+  .overlay-container {
+    grid-template-columns: 1fr;
+  }
+}
+
+  
+/* FIX DASHBOARD EXCESSIVE SPACING */
+#dashboard .container {
+    height: auto !important;
+    min-height: 0 !important;
+    padding-top: 10px !important;
+    padding-bottom: 0 !important;
+}
+
+#dashboard #welcome {
+    margin-top: 0 !important;
+    margin-bottom: 10px !important;
+}
+
+#dashboard #notification {
+    margin-bottom: 0 !important;
+}
+
+#dashboard #adminPanel {
+    height: auto !important;
+    min-height: 0 !important;
+    margin-top: 0 !important;
+    padding-top: 0 !important;
+}
+
+#dashboard .section {
+    margin-top: 10px !important;
+}
+
+  /* REMOVE BACKGROUND IMAGE FROM MAIN DASHBOARD */
+#dashboard {
+  background-image: none !important;
+  background: #f4f7f5 !important;
+}
+
+#dashboard::before,
+#dashboard::after {
+  background-image: none !important;
+}
+/* AYUSIN ANG SOBRANG LAKING ESPASYO */
+#dashboard {
+  min-height: auto !important;
+  height: auto !important;
+}
+
+#dashboard .container {
+  padding-top: 15px !important;
+  padding-bottom: 20px !important;
+}
+
+#notification {
+  margin-bottom: 15px !important;
+}
+#welcome {
+  margin: 0 0 8px !important;
+  font-size: 22px !important;
+}
+
+#notification {
+  padding: 8px 12px !important;
+  margin: 0 0 15px !important;
+}
+/* PAGDIDIKITIN ANG NOTIFICATION AT AVAILABLE TOOLS */
+#dashboard .container {
+  padding-bottom: 0 !important;
+}
+
+#dashboard #notification {
+  margin-bottom: 0 !important;
+}
+
+#dashboard #availableToolsSection {
+  margin-top: 0 !important;
+  padding-top: 10px !important;
+}
+/* HIDE AVAILABLE TOOLS DURING LOGIN */
+body:not(.logged-in) #tools,
+body:not(.logged-in) #toolsSection,
+body:not(.logged-in) .tools-grid,
+body:not(.logged-in) #availableTools {
+  display: none !important;
+}
+  
 </style>
 
 </head>
@@ -579,160 +1570,178 @@ textarea:focus {
 
 
 
-<header>
-🔧 TOOL BORROWING SYSTEM
-</header>
 
+<div id="authLayout">
 
-<!-- LOGIN PAGE -->
+  <!-- LEFT BRANDING PANEL -->
+  <section class="auth-brand">
 
-<div id="loginPage">
+    <div class="brand-heading">
+      <div class="brand-icon">⚒</div>
+      <div>
+        <h1>TOOL BORROWING</h1>
+        <h1 class="gold-text">SYSTEM</h1>
+      </div>
+    </div>
 
-  <h2>Welcome!</h2>
-  <p>Login to your account</p>
+    <div class="brand-welcome">
+      <h2>Welcome to the</h2>
+      <h2><span>Tool Borrowing</span> System</h2>
 
-  <input id="email" placeholder="Email or Phone number">
-  <input id="password" type="password" placeholder="Password">
+      <p>Smart inventory. Better management.</p>
+      <p>A more organized workspace.</p>
+    </div>
 
-  <button onclick="login()" style="width:100%">
-    LOGIN
-  </button>
+    <div class="brand-features">
+      <div>
+        <span>🛡️</span>
+        <strong>Secure<br>Access</strong>
+      </div>
+      <div>
+        <span>📦</span>
+        <strong>Real-Time<br>Inventory</strong>
+      </div>
+      <div>
+        <span>📊</span>
+        <strong>Efficient<br>Management</strong>
+      </div>
+    </div>
 
-  <button onclick="showSignup()" style="width:100%; margin-top:10px;">
-    SIGN UP
-  </button>
+    <div class="brand-footer">
+      Tool Borrowing System &nbsp; | &nbsp; School Equipment Management
+    </div>
 
-  <p id="message"></p>
+  </section>
 
-  <hr>
+  <!-- RIGHT LOGIN PANEL -->
+  <section class="auth-side">
 
-  <p class="small">
-    HAPPY BORROW TOOLS<br>
-    HAPPY LOGIN<br>
-    HAPPY LIFE<br>
-    HAPPINESS
-  </p>
+    <div id="loginPage">
 
-</div>
+      <div class="login-logo">⚒</div>
+
+      <h2>Login to Your Account</h2>
+      <p>Enter your credentials to continue</p>
+
+      <input id="email" placeholder="Email or Phone number">
+      <input id="password" type="password" placeholder="Password">
+
+      <button onclick="login()" style="width:100%">
+        ⇥ LOGIN
+      </button>
+
+      <div class="login-divider">OR</div>
+
+      <button onclick="showSignup()" style="width:100%">
+        + Create New Account
+      </button>
+
+      <p id="message"></p>
+
+    </div>
 
     <div id="signupPage" style="display:none;">
-  <h2>Create Account</h2>
-  <p>Register your account</p>
 
-  <input id="signupName" type="text" placeholder="Full Name">
-  <input id="signupEmail" type="email" placeholder="Email Address">
-  <input id="signupPassword" type="password" placeholder="Password">
-  <input id="confirmPassword" type="password" placeholder="Confirm Password">
+      <div class="login-logo">⚒</div>
 
-  <p id="passwordMessage"></p>
+      <h2>Create New Account</h2>
+      <p>Register your account</p>
 
-  <button onclick="signup()" style="width:100%">
-    CREATE ACCOUNT
-  </button>
+      <input id="signupName" type="text" placeholder="Full Name">
+      <input id="signupEmail" type="email" placeholder="Email Address">
+      <input id="signupPassword" type="password" placeholder="Password">
+      <input id="confirmPassword" type="password" placeholder="Confirm Password">
 
-  <button onclick="showLogin()" style="width:100%; margin-top:10px;">
-    BACK TO LOGIN
-  </button>
+      <p id="passwordMessage"></p>
 
-      
+      <button onclick="signup()" style="width:100%">
+        CREATE ACCOUNT
+      </button>
 
-  <p id="signupMessage"></p>
-</div>
-<!-- MAIN DASHBOARD -->
+      <button onclick="showLogin()" style="width:100%; margin-top:10px;">
+        BACK TO LOGIN
+      </button>
 
-<div id="dashboard" style="display:none;">
-<nav>
-  <button onclick="showMyHistory()">
-  MY BORROWING HISTORY
-</button>
-  <strong style="color:#ee4d2d">TOOL SHOP</strong>
+      <p id="signupMessage"></p>
 
-  <input id="search" placeholder="Search tools..." oninput="showTools()">
+    </div>
 
-  <button onclick="toggleMyPasswordForm()">
-  CHANGE PASSWORD
-</button>
+  </section>
 
-<button onclick="logout()">LOGOUT</button>
-</nav>
-
-  <div id="myPasswordForm" class="section" style="display:none;">
-  <h2>🔐 CHANGE MY PASSWORD</h2>
-
-  <input
-    type="password"
-    id="currentPassword"
-    placeholder="Current Password"
-  >
-
-  <input
-    type="password"
-    id="newPassword"
-    placeholder="New Password"
-  >
-
-  <input
-    type="password"
-    id="confirmNewPassword"
-    placeholder="Confirm New Password"
-  >
-
-  <button onclick="changeMyPassword()">
-    CHANGE PASSWORD
-  </button>
-
-  <button onclick="toggleMyPasswordForm()">
-    CANCEL
-  </button>
-
-  <p id="passwordChangeMessage"></p>
 </div>
 
-<div class="container">
-
-<h2 id="welcome"></h2>
-
-<div class="section">
-  <h2>🔔 Login Notification</h2>
-  <p id="notification">Welcome to Tool Shop!</p>
-</div>
-
-
-<!-- ADMIN PANEL -->
-<div id="adminPanel" style="display:none;">
-
-  <div class="section">
-    <h2>🛡️ ADMIN PANEL</h2>
-    <p>Administrator Dashboard</p>
-
-    <button onclick="showAdminHistory()">
-      BORROWING HISTORY
-    </button>
-
-    <button onclick="enableLoginNotifications()">
-  Enable Login Notifications
-</button>
-
-    <button onclick="showAdminAccounts()">
-      MANAGE ACCOUNTS
-    </button>
-
-
-  </div>
 
   
 
   
 <!-- CHANGE PASSWORD - ALL USERS -->
+<!-- MAIN DASHBOARD -->
+<div id="dashboard" style="display:none;">
+  <!-- CHANGE PASSWORD SECTION -->
+<div id="changePasswordSection" class="section" style="display:none;">
+
+  <h2>🔐 CHANGE PASSWORD</h2>
+
+  <input type="password" id="currentPassword"
+         placeholder="Current Password">
+
+  <input type="password" id="newPassword"
+         placeholder="New Password">
+
+  <input type="password" id="confirmNewPassword"
+         placeholder="Confirm New Password">
+
+  <p id="passwordChangeMessage"></p>
+
+  <button onclick="changeMyPassword()">UPDATE PASSWORD</button>
+
+  <button onclick="document.getElementById('changePasswordSection').style.display='none'">
+    CANCEL
+  </button>
+
+</div>
+
+<header>
+  🔧 TOOL BORROWING SYSTEM
+</header>
+
+<nav>
+  <button onclick="showMyHistory()">MY BORROWING HISTORY</button>
+  <input id="search" placeholder="Search tools..." oninput="showTools()">
+  <button onclick="document.getElementById('changePasswordSection').style.display='block'; document.getElementById('changePasswordSection').scrollIntoView({behavior:'smooth'});">
+  CHANGE PASSWORD
+</button>
+  <button onclick="logout()">LOGOUT</button>
+</nav>
+
+<div class="container">
+
+  <h2 id="welcome"></h2>
+
+  <div id="notification">
+    Welcome to Tool Borrowing System!
+  </div>
+
+</div>
 
 
+<!-- ADMIN PANEL - ADMIN ONLY -->
+<div id="adminPanel" style="display:none;">
+
+  <div class="section">
+    <h2>🛡️ ADMIN MANAGEMENT</h2>
+
+    <button onclick="showAdminAccounts()">
+      👥 MANAGE ACCOUNTS
+    </button>
+  </div>
 
   <!-- MANAGE ACCOUNTS SECTION -->
   <div id="adminAccountsSection" style="display:none;" class="section">
 
-    <h2>MANAGE ACCOUNTS</h2>
+    <h2>👥 MANAGE ACCOUNTS</h2>
 
-    <button onclick="loadAdminAccounts()">REFRESH ACCOUNTS</button>
+    <button onclick="loadAdminAccounts()">🔄 REFRESH ACCOUNTS</button>
 
     <div style="overflow-x:auto;">
       <table>
@@ -757,13 +1766,56 @@ textarea:focus {
 
 </div>
 
+     </div>
+
+    <!-- ADMIN SET PASSWORD FORM -->
+    <div id="adminResetPasswordForm"
+         style="display:none; margin-top:20px; padding:20px;
+                background:#f6f9f7; border:1px solid #dce5e0;
+                border-radius:12px;">
+
+      <h3>🔐 SET NEW USER PASSWORD</h3>
+
+      <p>Selected Account:</p>
+      <strong id="adminResetUserEmail"></strong>
+
+      <input
+        type="password"
+        id="adminNewPassword"
+        placeholder="Enter New Password"
+        style="width:100%;"
+      >
+
+      <input
+        type="password"
+        id="adminConfirmNewPassword"
+        placeholder="Confirm New Password"
+        style="width:100%;"
+      >
+
+      <p id="adminResetMessage"></p>
+
+      <button onclick="submitAdminResetPassword()">
+        UPDATE PASSWORD
+      </button>
+
+      <button
+        onclick="cancelAdminResetPassword()"
+        style="background:#64748b;">
+        CANCEL
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
 <!-- TOOLS -->
 
-<div class="section">
+<div class="section" id="availableToolsSection">
   <h2>🛠️ Available Tools</h2>
   <div class="tools-grid" id="tools"></div>
 </div>
-
 <!-- ADD TOOLS -->
 
 
@@ -852,6 +1904,7 @@ textarea:focus {
   </div>
 
 </div>
+</div> <!-- END OF DASHBOARD -->
 
 
 <script>
@@ -928,8 +1981,8 @@ document.getElementById("addToolSection").style.display =
   isAdmin ? "block" : "none";
 
 
-  document.getElementById("loginPage").style.display = "none";
-  document.getElementById("dashboard").style.display = "block";
+  document.getElementById("authLayout").style.display = "none";
+document.getElementById("dashboard").style.display = "block";
 
   document.getElementById("welcome").innerText =
     "Welcome, " + user.email + "!";
@@ -962,8 +2015,9 @@ function logout() {
     document.getElementById("dashboard").style.display = "none";
     document.getElementById("signupPage").style.display = "none";
 
-    // SHOW LOGIN
-    document.getElementById("loginPage").style.display = "block";
+   // SHOW LOGIN
+document.getElementById("authLayout").style.display = "grid";
+document.getElementById("loginPage").style.display = "block";
 
     // CLEAR LOGIN FIELDS
     document.getElementById("email").value = "";
@@ -1337,8 +2391,6 @@ async function showAdminHistory() {
   });
 }
 
-const ADMIN_WORKER_URL =
-  "https://tool-borrowing-admin.ietisysteminv.workers.dev";
 
 async function showAdminAccounts() {
   const adminUID = "3lzOvXcSwveDgD0cEP9T0i0lvgs2";
@@ -1407,9 +2459,9 @@ if (!response.ok) {
 ${user.uid === "3lzOvXcSwveDgD0cEP9T0i0lvgs2"
   ? "ADMIN"
   : `
-    <button onclick="adminResetPassword('${user.uid}')">
-      RESET PASSWORD
-    </button>
+    <button onclick="adminResetPassword('${user.uid}', '${safe(user.email || "")}')">
+  RESET PASSWORD
+</button>
 
     <button onclick="deleteAdminAccount('${user.uid}')"
       style="background:#dc2626;color:white;">
@@ -1700,7 +2752,7 @@ function showRecords() {
           ).padStart(2, "0");
 
           const formattedDate =
-            ${year}-${month}-${day};
+  `${year}-${month}-${day}`;
 
           if (formattedDate !== searchDate) {
             return false;
@@ -1719,7 +2771,7 @@ function showRecords() {
           ).padStart(2, "0");
 
           const formattedTime =
-            ${hours}:${minutes};
+  `${hours}:${minutes}`;
 
           if (formattedTime !== searchTime) {
             return false;
@@ -1986,8 +3038,8 @@ window.deleteAdminAccount = deleteAdminAccount;
 <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-messaging-compat.js"></script>
 
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@4/dist/email.min.js"></script>
-
 <script src="k.js" defer></script>
+
 
 </body>
 </html>
