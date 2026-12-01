@@ -1235,7 +1235,29 @@ body > header {
 
   
 <!-- CHANGE PASSWORD - ALL USERS -->
+<!-- MAIN DASHBOARD -->
+<div id="dashboard" style="display:none;">
 
+<header>
+  🔧 TOOL BORROWING SYSTEM
+</header>
+
+<nav>
+  <button onclick="showMyHistory()">MY BORROWING HISTORY</button>
+  <input id="search" placeholder="Search tools..." oninput="showTools()">
+  <button onclick="changeMyPassword()">CHANGE PASSWORD</button>
+  <button onclick="logout()">LOGOUT</button>
+</nav>
+
+<div class="container">
+
+  <h2 id="welcome"></h2>
+
+  <div id="notification">
+    Welcome to Tool Borrowing System!
+  </div>
+
+</div>
 
 
   <!-- MANAGE ACCOUNTS SECTION -->
