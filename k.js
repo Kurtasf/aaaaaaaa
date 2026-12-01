@@ -612,6 +612,7 @@ async function enableLoginNotifications() {
 }
 
 
+
 async function changeMyPassword() {
     const user = auth.currentUser;
 
@@ -626,14 +627,24 @@ async function changeMyPassword() {
     const message = document.getElementById("passwordChangeMessage");
 
     if (!currentInput || !newInput || !confirmInput || !message) {
-        console.error("Password form IDs are missing!");
-        alert("Password form is incomplete. Please check the HTML IDs.");
+        console.error("Missing password form element:", {
+            currentPassword: !!currentInput,
+            newPassword: !!newInput,
+            confirmNewPassword: !!confirmInput,
+            passwordChangeMessage: !!message
+        });
+
+        alert("Hindi makita ang Change Password form. Pakicheck ang HTML IDs.");
         return;
     }
 
     const currentPassword = currentInput.value;
     const newPassword = newInput.value;
     const confirmPassword = confirmInput.value;
+
+    // Iwan ang natitirang validation at Firebase update code mo dito.
+}
+
 
   
 
