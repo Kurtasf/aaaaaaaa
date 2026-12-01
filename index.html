@@ -1499,8 +1499,9 @@ function logout() {
     document.getElementById("dashboard").style.display = "none";
     document.getElementById("signupPage").style.display = "none";
 
-    // SHOW LOGIN
-    document.getElementById("loginPage").style.display = "block";
+   // SHOW LOGIN
+document.getElementById("authLayout").style.display = "grid";
+document.getElementById("loginPage").style.display = "block";
 
     // CLEAR LOGIN FIELDS
     document.getElementById("email").value = "";
