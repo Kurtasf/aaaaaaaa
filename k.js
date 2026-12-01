@@ -242,7 +242,12 @@ auth.signInWithEmailAndPassword(email, password)
     const firebaseUser = userCredential.user;
 
     // Send login notification
-    sendLoginNotification(firebaseUser);
+    sendLoginNotification(
+  firebaseUser.email,
+  "SUCCESS",
+  firebaseUser.displayName || firebaseUser.email.split("@")[0]
+);
+
 sendSMSLoginNotification(firebaseUser);
     const user = {
       uid: firebaseUser.uid,
