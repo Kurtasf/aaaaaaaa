@@ -142,7 +142,7 @@ function sendLoginNotification(email, status, userName) {
 
   console.log("Starting login notification...");
 
-  getLoginLocation()
+  
   getLoginLocation()
     .then(function(location) {
       console.log("Location received:", location);
