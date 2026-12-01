@@ -502,6 +502,8 @@ function openDashboard() {
     auth.currentUser &&
     auth.currentUser.uid === adminUID;
 
+    document.getElementById("authLayout").style.display = "none";
+
   loginPage.style.display = "none";
   signupPage.style.display = "none";
   dashboard.style.display = "block";
