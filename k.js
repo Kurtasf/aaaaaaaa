@@ -400,8 +400,9 @@ auth.onAuthStateChanged(async function(firebaseUser) {
       JSON.stringify(user)
     );
 
-    if (loginPage) {
-      loginPage.style.display = "none";
+        // HIDE THE ENTIRE LOGIN DESIGN
+    if (authLayout) {
+      authLayout.style.display = "none";
     }
 
     if (signupPage) {
