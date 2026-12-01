@@ -1019,146 +1019,106 @@ body > header {
 
 
 
-<header>
-🔧 TOOL BORROWING SYSTEM
-</header>
 
+<div id="authLayout">
 
-<!-- LOGIN PAGE -->
+  <!-- LEFT BRANDING PANEL -->
+  <section class="auth-brand">
 
-<div id="loginPage">
+    <div class="brand-heading">
+      <div class="brand-icon">⚒</div>
+      <div>
+        <h1>TOOL BORROWING</h1>
+        <h1 class="gold-text">SYSTEM</h1>
+      </div>
+    </div>
 
-  <h2>Welcome!</h2>
-  <p>Login to your account</p>
+    <div class="brand-welcome">
+      <h2>Welcome to the</h2>
+      <h2><span>Tool Borrowing</span> System</h2>
 
-  <input id="email" placeholder="Email or Phone number">
-  <input id="password" type="password" placeholder="Password">
+      <p>Smart inventory. Better management.</p>
+      <p>A more organized workspace.</p>
+    </div>
 
-  <button onclick="login()" style="width:100%">
-    LOGIN
-  </button>
+    <div class="brand-features">
+      <div>
+        <span>🛡️</span>
+        <strong>Secure<br>Access</strong>
+      </div>
+      <div>
+        <span>📦</span>
+        <strong>Real-Time<br>Inventory</strong>
+      </div>
+      <div>
+        <span>📊</span>
+        <strong>Efficient<br>Management</strong>
+      </div>
+    </div>
 
-  <button onclick="showSignup()" style="width:100%; margin-top:10px;">
-    SIGN UP
-  </button>
+    <div class="brand-footer">
+      Tool Borrowing System &nbsp; | &nbsp; School Equipment Management
+    </div>
 
-  <p id="message"></p>
+  </section>
 
-  <hr>
+  <!-- RIGHT LOGIN PANEL -->
+  <section class="auth-side">
 
-  <p class="small">
-    HAPPY BORROW TOOLS<br>
-    HAPPY LOGIN<br>
-    HAPPY LIFE<br>
-    HAPPINESS
-  </p>
+    <div id="loginPage">
 
-</div>
+      <div class="login-logo">⚒</div>
+
+      <h2>Login to Your Account</h2>
+      <p>Enter your credentials to continue</p>
+
+      <input id="email" placeholder="Email or Phone number">
+      <input id="password" type="password" placeholder="Password">
+
+      <button onclick="login()" style="width:100%">
+        ⇥ LOGIN
+      </button>
+
+      <div class="login-divider">OR</div>
+
+      <button onclick="showSignup()" style="width:100%">
+        + Create New Account
+      </button>
+
+      <p id="message"></p>
+
+    </div>
 
     <div id="signupPage" style="display:none;">
-  <h2>Create Account</h2>
-  <p>Register your account</p>
 
-  <input id="signupName" type="text" placeholder="Full Name">
-  <input id="signupEmail" type="email" placeholder="Email Address">
-  <input id="signupPassword" type="password" placeholder="Password">
-  <input id="confirmPassword" type="password" placeholder="Confirm Password">
+      <div class="login-logo">⚒</div>
 
-  <p id="passwordMessage"></p>
+      <h2>Create New Account</h2>
+      <p>Register your account</p>
 
-  <button onclick="signup()" style="width:100%">
-    CREATE ACCOUNT
-  </button>
+      <input id="signupName" type="text" placeholder="Full Name">
+      <input id="signupEmail" type="email" placeholder="Email Address">
+      <input id="signupPassword" type="password" placeholder="Password">
+      <input id="confirmPassword" type="password" placeholder="Confirm Password">
 
-  <button onclick="showLogin()" style="width:100%; margin-top:10px;">
-    BACK TO LOGIN
-  </button>
+      <p id="passwordMessage"></p>
 
-      
+      <button onclick="signup()" style="width:100%">
+        CREATE ACCOUNT
+      </button>
 
-  <p id="signupMessage"></p>
-</div>
-<!-- MAIN DASHBOARD -->
+      <button onclick="showLogin()" style="width:100%; margin-top:10px;">
+        BACK TO LOGIN
+      </button>
 
-<div id="dashboard" style="display:none;">
-<nav>
-  <button onclick="showMyHistory()">
-  MY BORROWING HISTORY
-</button>
-  <strong style="color:#ee4d2d">TOOL SHOP</strong>
+      <p id="signupMessage"></p>
 
-  <input id="search" placeholder="Search tools..." oninput="showTools()">
+    </div>
 
-  <button onclick="toggleMyPasswordForm()">
-  CHANGE PASSWORD
-</button>
+  </section>
 
-<button onclick="logout()">LOGOUT</button>
-</nav>
-
-  <div id="myPasswordForm" class="section" style="display:none;">
-  <h2>🔐 CHANGE MY PASSWORD</h2>
-
-  <input
-    type="password"
-    id="currentPassword"
-    placeholder="Current Password"
-  >
-
-  <input
-    type="password"
-    id="newPassword"
-    placeholder="New Password"
-  >
-
-  <input
-    type="password"
-    id="confirmNewPassword"
-    placeholder="Confirm New Password"
-  >
-
-  <button onclick="changeMyPassword()">
-    CHANGE PASSWORD
-  </button>
-
-  <button onclick="toggleMyPasswordForm()">
-    CANCEL
-  </button>
-
-  <p id="passwordChangeMessage"></p>
 </div>
 
-<div class="container">
-
-<h2 id="welcome"></h2>
-
-<div class="section">
-  <h2>🔔 Login Notification</h2>
-  <p id="notification">Welcome to Tool Shop!</p>
-</div>
-
-
-<!-- ADMIN PANEL -->
-<div id="adminPanel" style="display:none;">
-
-  <div class="section">
-    <h2>🛡️ ADMIN PANEL</h2>
-    <p>Administrator Dashboard</p>
-
-    <button onclick="showAdminHistory()">
-      BORROWING HISTORY
-    </button>
-
-    <button onclick="enableLoginNotifications()">
-  Enable Login Notifications
-</button>
-
-    <button onclick="showAdminAccounts()">
-      MANAGE ACCOUNTS
-    </button>
-
-
-  </div>
 
   
 
