@@ -699,3 +699,33 @@ window.changeMyPassword = changeMyPassword;
 window.login = login;
 window.showSignup = showSignup;
 window.signup = signup;
+
+async function adminResetPassword(email) {
+    const adminUID = "3lzOvXcSwveDgD0cEP9T0i0lvgs2";
+
+    if (!auth.currentUser || auth.currentUser.uid !== adminUID) {
+        alert("Access denied! Admin only.");
+        return;
+    }
+
+    if (!email) {
+        alert("Email address not found!");
+        return;
+    }
+
+    if (!confirm("Send password reset email to " + email + "?")) {
+        return;
+    }
+
+    try {
+        await auth.sendPasswordResetEmail(email);
+        alert("Password reset email successfully sent to " + email);
+    } catch (error) {
+        console.error("Reset password error:", error);
+        alert("Error: " + error.message);
+    }
+}
+
+// Make function accessible to HTML onclick
+window.adminResetPassword = adminResetPassword;
+
