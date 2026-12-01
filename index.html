@@ -1224,6 +1224,34 @@ body > header {
   }
 }
 
+/* FIX: REMOVE EXCESSIVE DASHBOARD SPACE */
+#dashboard {
+  min-height: 100vh;
+}
+
+#dashboard .container {
+  height: auto !important;
+  min-height: 0 !important;
+  padding-top: 15px !important;
+  padding-bottom: 5px !important;
+  margin-bottom: 0 !important;
+}
+
+#dashboard #notification {
+  margin-bottom: 0 !important;
+}
+
+#dashboard #adminPanel {
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+#dashboard > .section {
+  margin-top: 12px !important;
+}
+
 
 </style>
 
