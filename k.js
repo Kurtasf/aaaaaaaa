@@ -369,7 +369,8 @@ function signup() {
 
 auth.onAuthStateChanged(async function(firebaseUser) {
 
-  const dashboard = document.getElementById("dashboard");
+    const dashboard = document.getElementById("dashboard");
+  const authLayout = document.getElementById("authLayout");
   const signupPage = document.getElementById("signupPage");
   const loginPage = document.getElementById("loginPage");
 
