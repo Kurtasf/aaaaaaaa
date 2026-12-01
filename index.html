@@ -1140,6 +1140,90 @@ body > header {
 .brand-footer {
   color: #f2cf72;
 }
+  
+/* ANIMATED GREEN RIBBON EFFECT - LEFT LOGIN PANEL */
+.auth-brand {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  border-radius: 22px;
+}
+
+.auth-brand::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+  z-index: -1;
+  pointer-events: none;
+
+  background:
+    linear-gradient(
+      110deg,
+      rgba(5, 75, 38, 0.88),
+      rgba(12, 112, 57, 0.65),
+      rgba(20, 90, 45, 0.25),
+      transparent
+    ),
+    repeating-linear-gradient(
+      135deg,
+      transparent 0px,
+      transparent 65px,
+      rgba(126, 190, 45, 0.30) 66px,
+      rgba(126, 190, 45, 0.30) 95px,
+      transparent 96px,
+      transparent 125px
+    );
+
+  background-size: 100% 100%, 260px 260px;
+  animation: greenRibbonMove 16s linear infinite;
+}
+
+.auth-brand::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+
+  background: linear-gradient(
+    120deg,
+    transparent 35%,
+    rgba(242, 207, 114, 0.12) 48%,
+    transparent 60%
+  );
+
+  background-size: 200% 100%;
+  animation: greenShimmer 7s ease-in-out infinite;
+}
+
+/* RIBBON MOVEMENT */
+@keyframes greenRibbonMove {
+  from {
+    background-position: 0 0, 0 0;
+  }
+  to {
+    background-position: 0 0, 260px 260px;
+  }
+}
+
+/* SOFT LIGHT ANIMATION */
+@keyframes greenShimmer {
+  0%, 100% {
+    background-position: 100% 0;
+  }
+  50% {
+    background-position: 0 0;
+  }
+}
+
+/* MOBILE ANIMATION */
+@media (prefers-reduced-motion: reduce) {
+  .auth-brand::before,
+  .auth-brand::after {
+    animation: none;
+  }
+}
+
 
 </style>
 
