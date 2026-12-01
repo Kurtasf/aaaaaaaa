@@ -414,12 +414,18 @@ auth.onAuthStateChanged(async function(firebaseUser) {
 
     localStorage.removeItem("currentUser");
 
-    dashboard.style.display = "none";
-    signupPage.style.display = "none";
-    loginPage.style.display = "block";
-  }
+    if (dashboard) {
+      dashboard.style.display = "none";
+    }
 
-});
+    if (signupPage) {
+      signupPage.style.display = "none";
+    }
+
+    if (loginPage) {
+      loginPage.style.display = "block";
+    }
+}
 
 
 // OPEN DASHBOARD
