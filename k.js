@@ -613,21 +613,29 @@ async function enableLoginNotifications() {
 
 
 async function changeMyPassword() {
-  const user = auth.currentUser;
+    const user = auth.currentUser;
 
-  if (!user) {
-    alert("Please login first!");
-    return;
-  }
+    if (!user) {
+        alert("Please login first!");
+        return;
+    }
 
-  const currentPassword =
-    document.getElementById("currentPassword").value;
+    const currentInput = document.getElementById("currentPassword");
+    const newInput = document.getElementById("newPassword");
+    const confirmInput = document.getElementById("confirmNewPassword");
+    const message = document.getElementById("passwordChangeMessage");
 
-  const newPassword =
-    document.getElementById("newPassword").value;
+    if (!currentInput || !newInput || !confirmInput || !message) {
+        console.error("Password form IDs are missing!");
+        alert("Password form is incomplete. Please check the HTML IDs.");
+        return;
+    }
 
-  const confirmPassword =
-    document.getElementById("confirmNewPassword").value;
+    const currentPassword = currentInput.value;
+    const newPassword = newInput.value;
+    const confirmPassword = confirmInput.value;
+
+  
 
   const message =
     document.getElementById("passwordChangeMessage");
