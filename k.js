@@ -434,6 +434,11 @@ auth.onAuthStateChanged(async function(firebaseUser) {
       signupPage.style.display = "none";
     }
 
+       // SHOW THE COMPLETE LOGIN DESIGN AGAIN
+    if (authLayout) {
+      authLayout.style.display = "grid";
+    }
+
     if (loginPage) {
       loginPage.style.display = "block";
     }
