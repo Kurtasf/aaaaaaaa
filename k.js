@@ -488,14 +488,29 @@ function openDashboard() {
     return;
   }
 
-  const savedUser = localStorage.getItem("currentUser");
+  let savedUser = localStorage.getItem("currentUser");
 
-  if (!savedUser) {
-    console.error("currentUser missing!");
-    return;
-  }
+if (!savedUser && auth.currentUser) {
+  const restoredUser = {
+    uid: auth.currentUser.uid,
+    email: auth.currentUser.email || "",
+    loginDate: new Date().toLocaleString()
+  };
 
-  const user = JSON.parse(savedUser);
+  localStorage.setItem(
+    "currentUser",
+    JSON.stringify(restoredUser)
+  );
+
+  savedUser = JSON.stringify(restoredUser);
+}
+
+if (!savedUser) {
+  console.error("currentUser missing!");
+  return;
+}
+
+const user = JSON.parse(savedUser);
   const adminUID = "3lzOvXcSwveDgD0cEP9T0i0lvgs2";
 
   const isAdmin =
