@@ -367,85 +367,72 @@ function signup() {
 
 // CHECK AND RESTORE FIREBASE LOGIN SESSION
 
+
 auth.onAuthStateChanged(async function(firebaseUser) {
 
     const dashboard = document.getElementById("dashboard");
-  const authLayout = document.getElementById("authLayout");
-  const signupPage = document.getElementById("signupPage");
-  const loginPage = document.getElementById("loginPage");
+    const authLayout = document.getElementById("authLayout");
+    const signupPage = document.getElementById("signupPage");
+    const loginPage = document.getElementById("loginPage");
 
-  if (firebaseUser) {
+    if (firebaseUser) {
 
-    console.log("Firebase authenticated:", firebaseUser.uid);
+        console.log("Firebase authenticated:", firebaseUser.uid);
 
-    let savedUser = {};
+        // HIDE LOGIN AND BUILDING BACKGROUND
+        document.body.classList.remove("login-visible");
 
-    try {
-      savedUser = JSON.parse(
-        localStorage.getItem("currentUser") || "{}"
-      );
-    } catch (error) {
-      savedUser = {};
+        let savedUser = {};
+
+        try {
+            savedUser = JSON.parse(
+                localStorage.getItem("currentUser") || "{}"
+            );
+        } catch (error) {
+            savedUser = {};
+        }
+
+        const user = {
+            uid: firebaseUser.uid,
+            email: firebaseUser.email || "",
+            loginDate: savedUser.loginDate ||
+                new Date().toLocaleString()
+        };
+
+        localStorage.setItem(
+            "currentUser",
+            JSON.stringify(user)
+        );
+
+        if (authLayout) authLayout.style.display = "none";
+        if (loginPage) loginPage.style.display = "none";
+        if (signupPage) signupPage.style.display = "none";
+        if (dashboard) dashboard.style.display = "block";
+
+        openDashboard();
+
+    } else {
+
+        console.log("No active Firebase session.");
+
+        if (typeof stopToolsSync === "function") {
+            stopToolsSync();
+            stopToolsSync = null;
+        }
+
+        localStorage.removeItem("currentUser");
+
+        if (dashboard) dashboard.style.display = "none";
+
+        // SHOW LOGIN AND BUILDING BACKGROUND
+        document.body.classList.add("login-visible");
+
+        if (authLayout) authLayout.style.display = "grid";
+        if (loginPage) loginPage.style.display = "block";
+        if (signupPage) signupPage.style.display = "none";
     }
-
-    const user = {
-      uid: firebaseUser.uid,
-      email: firebaseUser.email || "",
-      loginDate: savedUser.loginDate ||
-        new Date().toLocaleString()
-    };
-
-    localStorage.setItem(
-      "currentUser",
-      JSON.stringify(user)
-    );
-
-        // HIDE THE ENTIRE LOGIN DESIGN
-    if (authLayout) {
-      authLayout.style.display = "none";
-    }
-
-    if (signupPage) {
-      signupPage.style.display = "none";
-    }
-
-    if (dashboard) {
-      dashboard.style.display = "block";
-    }
-
-    openDashboard();
-
-  } else {
-
-    console.log("No active Firebase session.");
-
-    if (typeof stopToolsSync === "function") {
-      stopToolsSync();
-      stopToolsSync = null;
-    }
-
-    localStorage.removeItem("currentUser");
-
-    if (dashboard) {
-      dashboard.style.display = "none";
-    }
-
-    if (signupPage) {
-      signupPage.style.display = "none";
-    }
-
-       // SHOW THE COMPLETE LOGIN DESIGN AGAIN
-    if (authLayout) {
-      authLayout.style.display = "grid";
-    }
-
-    if (loginPage) {
-      loginPage.style.display = "block";
-    }
-  }
 
 });
-
 
 // OPEN DASHBOARD
 function openDashboard() {
