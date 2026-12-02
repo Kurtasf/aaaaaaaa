@@ -1548,6 +1548,34 @@ body.login-visible {
     font-weight: 600 !important;
     text-shadow: none !important;
 }
+  /* RESTORE FULL BUILDING BACKGROUND */
+html, body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh;
+
+    background-image:
+        linear-gradient(
+            110deg,
+            rgba(10, 25, 22, 0.45),
+            rgba(10, 25, 22, 0.15)
+        ),
+        url("927641465_1792232678744451_5029323685331289626_n.png");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+}
+
+/* REMOVE WHITE BACKGROUND FROM LAYOUT */
+#authLayout {
+    background: transparent !important;
+    min-height: 100vh !important;
+    width: 100%;
+}
 </style>
 
 </head>
