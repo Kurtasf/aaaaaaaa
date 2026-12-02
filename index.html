@@ -1431,6 +1431,64 @@ body.login-visible {
         max-width: 420px;
     }
 }
+  /* LOGIN PANEL IN FRONT OF THE GATE */
+#authLayout {
+    position: relative !important;
+    display: block !important;
+    min-height: 100vh;
+    padding: 35px 6%;
+}
+
+/* KEEP GREEN BRAND PANEL ON THE LEFT */
+.auth-brand {
+    position: relative;
+    z-index: 2;
+    width: 48%;
+    max-width: 650px;
+    margin: 0;
+}
+
+/* CENTER LOGIN OVER THE BUILDING GATE */
+.auth-side {
+    position: absolute;
+    z-index: 5;
+    left: 50%;
+    top: 65%;
+    transform: translate(-50%, -50%);
+    width: min(390px, calc(100% - 30px));
+}
+
+.auth-side #loginPage,
+.auth-side #signupPage {
+    width: 100%;
+    max-width: 390px;
+    margin: 0;
+}
+
+/* MOBILE */
+@media (max-width: 850px) {
+    #authLayout {
+        display: flex !important;
+        flex-direction: column;
+        align-items: center;
+        padding: 25px 15px;
+    }
+
+    .auth-brand {
+        width: 100%;
+        max-width: 650px;
+    }
+
+    .auth-side {
+        position: relative;
+        left: auto;
+        top: auto;
+        transform: none;
+        width: 100%;
+        max-width: 420px;
+        margin: 0 auto;
+    }
+}
 </style>
 
 </head>
