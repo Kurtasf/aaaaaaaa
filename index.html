@@ -1261,6 +1261,27 @@ body.login-visible {
     background-repeat: no-repeat;
     background-attachment: fixed;
 }
+  /* TRANSPARENT LOGIN FORM ONLY */
+#loginPage {
+    background: rgba(255, 255, 255, 0.06) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border: 1px solid rgba(255, 255, 255, 0.30) !important;
+    box-shadow: none !important;
+}
+
+/* EMAIL AND PASSWORD BACKGROUND */
+#loginPage input {
+    background: rgba(255, 255, 255, 0.12) !important;
+    border: 1px solid rgba(255, 255, 255, 0.60) !important;
+}
+
+/* LOGIN AND CREATE ACCOUNT BUTTONS */
+#loginPage button {
+    background: rgba(20, 83, 45, 0.30) !important;
+    border: 1px solid rgba(255, 255, 255, 0.60) !important;
+    box-shadow: none !important;
+}
 </style>
 
 </head>
