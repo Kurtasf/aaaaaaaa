@@ -1227,66 +1227,26 @@ body > header {
   }
 }
 
-/* HIDE LOGIN WHILE FIREBASE CHECKS SESSION */
-#authLayout {
-    display: none;
-}
-
-/* HIDE DASHBOARD UNTIL SESSION IS VERIFIED */
+/* HIDE LOGIN AND DASHBOARD UNTIL FIREBASE CHECKS SESSION */
+#authLayout,
 #dashboard {
     display: none;
 }
-  /* HIDE LOGIN SCREEN AND IETI BUILDING DURING PAGE LOAD */
-#authLayout {
-    display: none !important;
-}
 
+/* HIDE LOGIN AND SIGNUP CARDS UNTIL NEEDED */
 #loginPage,
 #signupPage {
     display: none;
 }
 
-/* HIDE INVENTORY UNTIL FIREBASE CHECKS SESSION */
-#dashboard {
-    display: none;
-}
-  
-/* PREVENT BUILDING BACKGROUND FLASH DURING REFRESH */
+/* REMOVE BUILDING BACKGROUND DURING SESSION CHECK */
 html,
 body {
     background-image: none !important;
     background-color: #f3f6f5;
 }
 
-/* SHOW BUILDING BACKGROUND ONLY WHEN LOGIN IS VISIBLE */
-body.login-visible {
-    background-image:
-        linear-gradient(
-            110deg,
-            rgba(10, 25, 22, 0.68),
-            rgba(10, 25, 22, 0.25)
-        ),
-        url("927641465_1792232678744451_5029323685331289626_n.png") !important;
-    background-size: cover;
-    background-position: center;
-    background-repeat: no-repeat;
-    background-attachment: fixed;
-}
-
-/* HIDE LOGIN UNTIL FIREBASE CHECKS SESSION */
-#authLayout,
-#loginPage,
-#signupPage,
-#dashboard {
-    display: none;
-}
-/* DEFAULT: HIDE LOGIN WHILE FIREBASE CHECKS */
-#authLayout,
-#dashboard {
-    display: none;
-}
-
-/* SHOW BUILDING BACKGROUND ONLY ON LOGIN */
+/* SHOW BUILDING BACKGROUND WHEN LOGIN IS VISIBLE */
 body.login-visible {
     background-image:
         linear-gradient(
@@ -1300,12 +1260,6 @@ body.login-visible {
     background-position: center;
     background-repeat: no-repeat;
     background-attachment: fixed;
-}
-
-/* HIDE LOGIN PAGES UNTIL NEEDED */
-#loginPage,
-#signupPage {
-    display: none;
 }
 </style>
 
