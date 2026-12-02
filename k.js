@@ -504,6 +504,15 @@ function openDashboard() {
 
     document.getElementById("authLayout").style.display = "none";
 
+  const authLayout = document.getElementById("authLayout");
+
+if (authLayout) {
+    authLayout.style.display = "none";
+} else {
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("signupPage").style.display = "none";
+}
+  
   loginPage.style.display = "none";
   signupPage.style.display = "none";
   dashboard.style.display = "block";
