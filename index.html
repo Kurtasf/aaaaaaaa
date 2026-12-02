@@ -1385,6 +1385,52 @@ body.login-visible {
     max-width: 420px;
     margin: 0 auto;
 }
+  /* LOGIN POSITION BESIDE THE GATE */
+#authLayout {
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) 390px !important;
+    align-items: center !important;
+    gap: 40px !important;
+    padding: 35px 5% !important;
+}
+
+.auth-brand {
+    grid-column: 1;
+    justify-self: start;
+    width: 100%;
+    max-width: 650px;
+}
+
+.auth-side {
+    grid-column: 2;
+    justify-self: end;
+    width: 100%;
+    max-width: 390px;
+}
+
+.auth-side #loginPage,
+.auth-side #signupPage {
+    width: 100%;
+    max-width: 390px;
+    margin: 0;
+}
+
+/* MOBILE DISPLAY */
+@media (max-width: 850px) {
+    #authLayout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .auth-brand,
+    .auth-side {
+        grid-column: 1;
+        justify-self: center;
+    }
+
+    .auth-side {
+        max-width: 420px;
+    }
+}
 </style>
 
 </head>
