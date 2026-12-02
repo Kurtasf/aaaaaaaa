@@ -1503,6 +1503,29 @@ body.login-visible {
     text-align: left !important;
     z-index: 3;
 }
+  /* LOGIN PANEL - IN FRONT OF ENTRANCE GATE */
+.auth-side {
+    position: absolute !important;
+
+    top: 82% !important;
+    left: 20% !important;
+
+    right: auto !important;
+    transform: translate(-50%, -50%) !important;
+
+    width: 360px !important;
+    max-width: calc(100% - 30px) !important;
+
+    z-index: 10 !important;
+}
+
+/* LOGIN PANEL SIZE */
+.auth-side #loginPage,
+.auth-side #signupPage {
+    width: 100% !important;
+    max-width: 360px !important;
+    margin: 0 auto !important;
+}
 </style>
 
 </head>
