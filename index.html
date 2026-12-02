@@ -1236,6 +1236,20 @@ body > header {
 #dashboard {
     display: none;
 }
+  /* HIDE LOGIN SCREEN AND IETI BUILDING DURING PAGE LOAD */
+#authLayout {
+    display: none !important;
+}
+
+#loginPage,
+#signupPage {
+    display: none;
+}
+
+/* HIDE INVENTORY UNTIL FIREBASE CHECKS SESSION */
+#dashboard {
+    display: none;
+}
 </style>
 
 </head>
