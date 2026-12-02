@@ -223,6 +223,7 @@ function showSignup() {
 // LOGIN FUNCTION
 
 
+
 function login() {
   let email = document.getElementById("email").value.trim();
   let password = document.getElementById("password").value;
@@ -242,34 +243,33 @@ function login() {
     return;
   }
 
-auth.signInWithEmailAndPassword(email, password)
+  auth.setPersistence(firebase.auth.Auth.Persistence.LOCAL)
 
-  .then(function(userCredential) {
+    .then(function() {
+      return auth.signInWithEmailAndPassword(email, password);
+    })
 
-    const firebaseUser = userCredential.user;
+    .then(function(userCredential) {
+      const firebaseUser = userCredential.user;
 
-    // Send login notification
-    sendLoginNotification(
-  firebaseUser.email,
-  "SUCCESS",
-  firebaseUser.displayName || firebaseUser.email.split("@")[0]
-);
+      sendLoginNotification(
+        firebaseUser.email,
+        "SUCCESS",
+        firebaseUser.displayName || firebaseUser.email.split("@")[0]
+      );
 
-sendSMSLoginNotification(firebaseUser);
-    const user = {
-      uid: firebaseUser.uid,
-      email: firebaseUser.email,
-      loginDate: new Date().toLocaleString()
-    };
+      sendSMSLoginNotification(firebaseUser);
 
-    localStorage.setItem(
-      "currentUser",
-      JSON.stringify(user)
-    );
+      const user = {
+        uid: firebaseUser.uid,
+        email: firebaseUser.email,
+        loginDate: new Date().toLocaleString()
+      };
 
-    message.innerText = "";
-      
-      // Save Firestore notification
+      localStorage.setItem("currentUser", JSON.stringify(user));
+
+      message.innerText = "";
+
       return db.collection("login_notifications").add({
         userUid: firebaseUser.uid,
         userEmail: firebaseUser.email,
@@ -283,13 +283,10 @@ sendSMSLoginNotification(firebaseUser);
       .catch(function(error) {
         console.error("FIRESTORE SAVE ERROR:", error);
       });
-
     })
 
     .catch(function(error) {
-
       console.error("AUTHENTICATION ERROR:", error);
-
       message.innerText = "Invalid email or password!";
 
       sendLoginNotification(
@@ -297,9 +294,9 @@ sendSMSLoginNotification(firebaseUser);
         "FAILED",
         email.split("@")[0]
       );
-
     });
 }
+
 
 
 // SHOW LOGIN PAGE
