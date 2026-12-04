@@ -1884,6 +1884,18 @@ body.login-visible #loginPage input {
   width: 100% !important;
   box-sizing: border-box !important;
 }
+  /* MOVE LOGIN BOX TO THE RIGHT SIDE */
+#authLayout {
+    position: relative;
+}
+
+#loginPage {
+    position: absolute !important;
+    top: 50% !important;
+    left: calc(50% + 30px) !important;
+    transform: translateY(-50%) !important;
+    z-index: 20;
+}
 </style>
 
 </head>
