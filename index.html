@@ -1697,6 +1697,89 @@ body.login-visible {
   visibility: visible !important;
   opacity: 1 !important;
 }
+  
+/* RESTORE BUILDING BACKGROUND */
+html,
+body {
+    min-height: 100%;
+}
+
+body {
+    min-height: 100vh !important;
+    background-color: #f3f6f5 !important;
+    background-image:
+        linear-gradient(
+            110deg,
+            rgba(10, 25, 22, 0.35),
+            rgba(10, 25, 22, 0.10)
+        ),
+        url("927641465_1792232678744451_5029323685331289626_n.png") !important;
+    background-size: cover !important;
+    background-position: center center !important;
+    background-repeat: no-repeat !important;
+    background-attachment: fixed !important;
+}
+
+/* RESTORE TWO-COLUMN LOGIN LAYOUT */
+#authLayout {
+    grid-template-columns: minmax(0, 1fr) 390px !important;
+    align-items: center !important;
+    gap: 40px !important;
+    padding: 40px 5% !important;
+    min-height: 100vh !important;
+    width: 100% !important;
+    background: transparent !important;
+}
+
+/* SHOW GREEN TOOL BORROWING PANEL */
+.auth-brand {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    grid-column: 1 !important;
+    width: 100% !important;
+    max-width: 650px !important;
+    margin: 0 auto !important;
+    z-index: 2 !important;
+}
+
+/* LOGIN BOX ON THE RIGHT */
+.auth-side {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    grid-column: 2 !important;
+    width: 100% !important;
+    max-width: 390px !important;
+    margin: 0 auto !important;
+    justify-self: end !important;
+    z-index: 2 !important;
+}
+
+/* MOBILE LAYOUT */
+@media (max-width: 850px) {
+    #authLayout {
+        grid-template-columns: 1fr !important;
+    }
+
+    .auth-brand,
+    .auth-side {
+        grid-column: 1 !important;
+        justify-self: center !important;
+    }
+
+    .auth-side {
+        max-width: 420px !important;
+    }
+}
+
 </style>
 
 </head>
