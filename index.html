@@ -1851,6 +1851,20 @@ body:not(.login-visible) #dashboard {
   background: #f3f1e8 !important;
   background-image: none !important;
 }
+  /* ILIPAT ANG LOGIN BOX SA ITAAS NG GATE */
+body.login-visible .auth-side {
+  position: fixed !important;
+  top: 55% !important;
+  left: 50% !important;
+  transform: translate(-50%, -50%) !important;
+  width: 195px !important;
+  z-index: 100 !important;
+}
+
+body.login-visible #loginPage {
+  width: 100% !important;
+  margin: 0 !important;
+}
 </style>
 
 </head>
