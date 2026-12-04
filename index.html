@@ -1971,6 +1971,93 @@ body.login-visible #loginPage input {
   }
 }
 
+  
+/* =========================================
+   FINAL LOGIN LAYOUT - LOGIN BOX LEFT
+   ========================================= */
+
+@media (min-width: 851px) {
+
+  body.login-visible #authLayout {
+    display: grid !important;
+    grid-template-columns: 390px minmax(0, 1fr) !important;
+    align-items: center !important;
+    justify-items: stretch !important;
+    gap: 55px !important;
+    padding: 40px 6% !important;
+    min-height: 100vh !important;
+  }
+
+  /* LOGIN BOX - LEFT SIDE */
+  body.login-visible .auth-side {
+    position: relative !important;
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    top: auto !important;
+    left: auto !important;
+    right: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 390px !important;
+    margin: 0 !important;
+    justify-self: start !important;
+    z-index: 10 !important;
+  }
+
+  body.login-visible #loginPage,
+  body.login-visible #signupPage {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 390px !important;
+    margin: 0 !important;
+  }
+
+  /* BRANDING - RIGHT SIDE */
+  body.login-visible .auth-brand {
+    position: relative !important;
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 750px !important;
+    margin: 0 !important;
+  }
+}
+
+/* MOBILE */
+@media (max-width: 850px) {
+
+  body.login-visible #authLayout {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    padding: 25px 15px !important;
+  }
+
+  body.login-visible .auth-side {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: 390px !important;
+  }
+
+  body.login-visible .auth-brand {
+    order: 2 !important;
+  }
+
+  body.login-visible .auth-side {
+    order: 1 !important;
+  }
+}
+
+
 </style>
 
 </head>
