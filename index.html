@@ -1821,6 +1821,36 @@ body.login-visible {
 #dashboard .auth-brand {
     display: none !important;
 }
+  /* LOGIN PAGE - PANATILIHIN ANG BUILDING AT GREEN PANEL */
+body.login-visible {
+  background-image: url("927641465_1792232678744451_5029323685331289626_n.png") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+body.login-visible #authLayout {
+  display: flex !important;
+}
+
+body.login-visible .auth-brand {
+  display: flex !important;
+}
+
+/* DASHBOARD - ALISIN ANG BUILDING AT GREEN PANEL */
+body:not(.login-visible) {
+  background-image: none !important;
+}
+
+body:not(.login-visible) #authLayout,
+body:not(.login-visible) .auth-brand {
+  display: none !important;
+}
+
+body:not(.login-visible) #dashboard {
+  background: #f3f1e8 !important;
+  background-image: none !important;
+}
 </style>
 
 </head>
