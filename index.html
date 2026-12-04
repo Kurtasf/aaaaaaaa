@@ -1908,6 +1908,69 @@ body.login-visible #loginPage input {
     transform: translateY(-50%) !important;
     z-index: 20;
 }
+
+  
+/* =================================
+   MOVE LOGIN BOX TO THE LEFT
+   ================================= */
+
+@media (min-width: 851px) {
+
+  #authLayout {
+    display: grid !important;
+    grid-template-columns: 460px 1fr !important;
+    align-items: center !important;
+    gap: 55px !important;
+    padding: 40px 6% !important;
+  }
+
+  /* LOGIN BOX - LEFT */
+  .auth-side {
+    grid-column: 1 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    max-width: 420px !important;
+    justify-self: start !important;
+  }
+
+  #loginPage,
+  #signupPage {
+    width: 100% !important;
+    max-width: 420px !important;
+    margin: 0 !important;
+  }
+
+  /* BRANDING - RIGHT */
+  .auth-brand {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+    width: 100% !important;
+    max-width: 750px !important;
+    justify-self: center !important;
+  }
+}
+
+/* MOBILE LAYOUT */
+@media (max-width: 850px) {
+
+  #authLayout {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+  }
+
+  .auth-side {
+    order: 1;
+    width: 100%;
+    max-width: 420px;
+  }
+
+  .auth-brand {
+    order: 2;
+    width: 100%;
+  }
+}
+
 </style>
 
 </head>
