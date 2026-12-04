@@ -1665,6 +1665,23 @@ body {
 #authLayout {
     background: transparent !important;
 }
+  /* REMOVE GREEN BRANDING PANEL */
+.auth-brand {
+  display: none !important;
+}
+
+/* REMOVE BUILDING BACKGROUND */
+body,
+body.login-visible {
+  background-image: none !important;
+  background-color: #f3f6f5 !important;
+  background-attachment: initial !important;
+}
+
+/* KEEP THE REMAINING CONTENT CENTERED */
+#authLayout {
+  grid-template-columns: minmax(0, 1fr) !important;
+}
 </style>
 
 </head>
